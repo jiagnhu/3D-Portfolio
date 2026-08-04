@@ -1,0 +1,316 @@
+:root {
+    color: #d7d3c8;
+    background: #0b1114;
+    font-family: "SFMono-Regular", "Roboto Mono", "Noto Sans Mono", monospace;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#station-entry-prototype {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #0b1114;
+}
+
+button {
+    font: inherit;
+}
+
+.station-prototype {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+}
+
+.station-prototype::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    content: "";
+    background:
+        linear-gradient(180deg, rgba(2, 5, 7, 0.25), transparent 24%, transparent 70%, rgba(2, 5, 7, 0.46)),
+        radial-gradient(circle at 63% 52%, transparent 0 22%, rgba(3, 7, 9, 0.08) 66%, rgba(3, 7, 9, 0.3) 100%);
+}
+
+.station-prototype canvas {
+    display: block;
+}
+
+.station-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    color: #d7d3c8;
+    letter-spacing: 0.08em;
+}
+
+.station-label {
+    position: absolute;
+    top: clamp(24px, 4vw, 54px);
+    left: clamp(24px, 4.2vw, 68px);
+    display: grid;
+    min-width: 250px;
+    padding: 14px 18px 13px;
+    border: 1px solid rgba(199, 148, 70, 0.68);
+    background: linear-gradient(90deg, rgba(8, 13, 15, 0.9), rgba(8, 13, 15, 0.58));
+    box-shadow: inset 3px 0 0 #b57d35, 0 10px 35px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(5px);
+}
+
+.station-label__eyebrow {
+    margin-bottom: 6px;
+    color: #718086;
+    font-size: 9px;
+}
+
+.station-label strong {
+    color: #d6a45b;
+    font-size: clamp(17px, 1.5vw, 23px);
+    font-weight: 550;
+    letter-spacing: 0.16em;
+}
+
+.station-label__status {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+    color: #829094;
+    font-size: 9px;
+}
+
+.station-label__status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #be8a43;
+    box-shadow: 0 0 9px #be8a43;
+}
+
+.utility-controls {
+    position: absolute;
+    top: clamp(24px, 4vw, 54px);
+    right: clamp(24px, 4.2vw, 68px);
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.utility-controls button {
+    width: 46px;
+    height: 38px;
+    border: 1px solid rgba(145, 155, 157, 0.35);
+    background: rgba(8, 13, 15, 0.72);
+    color: #9aa5a7;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+}
+
+.utility-controls button:hover,
+.utility-controls button:focus-visible {
+    border-color: #bd8742;
+    color: #dfb06b;
+    outline: none;
+}
+
+.focus-reticle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(215, 211, 200, 0.72);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(215, 211, 200, 0.3);
+}
+
+.route-status {
+    position: absolute;
+    bottom: clamp(32px, 6.5vw, 86px);
+    left: clamp(24px, 4.2vw, 68px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    align-items: center;
+    min-width: min(340px, 54vw);
+}
+
+.route-status__index {
+    grid-row: span 2;
+    color: #c18a44;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.route-status div:not(.route-status__line) {
+    display: grid;
+    gap: 5px;
+}
+
+.route-status strong {
+    color: #d7a65d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.route-status div span {
+    color: #77868a;
+    font-size: 8px;
+}
+
+.route-status__line {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 2px;
+    margin-top: 9px;
+    overflow: hidden;
+    background: rgba(128, 139, 141, 0.28);
+}
+
+.route-status__line i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 34%;
+    background: #bd8742;
+    box-shadow: 0 0 8px rgba(189, 135, 66, 0.48);
+}
+
+.boarding-action {
+    position: absolute;
+    bottom: clamp(58px, 7vw, 92px);
+    left: 50%;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-width: 270px;
+    padding: 15px 18px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(205, 151, 75, 0.76);
+    background: linear-gradient(90deg, rgba(12, 17, 19, 0.92), rgba(20, 20, 17, 0.86));
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 12px 40px rgba(0, 0, 0, 0.4);
+    color: #e0b36e;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.boarding-action::before,
+.boarding-action::after {
+    position: absolute;
+    top: -1px;
+    width: 13px;
+    height: 3px;
+    content: "";
+    background: #d49a4b;
+}
+
+.boarding-action::before {
+    left: -1px;
+}
+
+.boarding-action::after {
+    right: -1px;
+}
+
+.boarding-action:hover,
+.boarding-action:focus-visible {
+    background: rgba(45, 35, 23, 0.93);
+    box-shadow: 0 0 22px rgba(194, 137, 63, 0.18), 0 12px 40px rgba(0, 0, 0, 0.4);
+    outline: none;
+}
+
+.boarding-action:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.boarding-action__door {
+    position: relative;
+    width: 20px;
+    height: 26px;
+    border: 1px solid currentColor;
+}
+
+.boarding-action__door i {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 5px;
+    width: 1px;
+    background: currentColor;
+    box-shadow: 7px 0 0 currentColor;
+}
+
+.boarding-action kbd {
+    margin-left: auto;
+    padding: 5px 7px;
+    border: 1px solid rgba(196, 160, 106, 0.42);
+    background: rgba(0, 0, 0, 0.28);
+    color: #a99374;
+    font-size: 8px;
+    font-family: inherit;
+}
+
+.interaction-hint {
+    position: absolute;
+    bottom: clamp(22px, 3vw, 38px);
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+    color: rgba(142, 152, 154, 0.76);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+    .station-label {
+        min-width: 210px;
+    }
+
+    .station-label__eyebrow,
+    .station-label__status,
+    .route-status div span {
+        display: none;
+    }
+
+    .utility-controls button {
+        width: 40px;
+    }
+
+    .route-status {
+        bottom: 116px;
+        min-width: 210px;
+    }
+
+    .boarding-action {
+        bottom: 52px;
+        min-width: 250px;
+    }
+
+    .interaction-hint {
+        bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

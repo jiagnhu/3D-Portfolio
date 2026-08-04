@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+
+.station-entry-overlay__paper,
+.station-entry-overlay__grain,
+.station-entry-overlay__frame,
+.station-entry-overlay__curtain {
+    pointer-events: none;
+}
+
+.station-entry-overlay__curtain {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(115deg, transparent 0 18px, rgba(23, 23, 23, 0.035) 18px 19px),
+        #f3f2ed;
+    transition: opacity 420ms ease;
+}
+
+.station-entry-overlay[data-phase='handoff'] .station-entry-overlay__curtain {
+    opacity: 1;
+}
+
+.station-entry-overlay[data-phase='complete'] {
+    visibility: hidden;
+    transition: visibility 0s linear 760ms;
+}
+
+.station-entry-overlay[data-phase='complete'] .station-entry-overlay__curtain {
+    opacity: 0;
+    transition-duration: 700ms;
+}
+
+.station-entry-overlay__board {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.station-entry-overlay__board:focus-visible {
+    outline: 1px solid #171717;
+    outline-offset: 7px;
+}
+
+.station-entry-overlay__board:disabled {
+    pointer-events: none;
+    cursor: default;
+}
+
+.station-entry-overlay {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    min-height: 560px;
+    overflow: hidden;
+    color: #171717;
+    background: transparent;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-synthesis: none;
+    outline: none;
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+}
+
+.station-entry-overlay,
+.station-entry-overlay * {
+    box-sizing: border-box;
+}
+
+.station-entry-overlay__paper {
+    position: absolute;
+    z-index: 2;
+    inset: 0 auto 0 0;
+    width: 39%;
+    min-width: 430px;
+    content: '';
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(243, 242, 237, 0.98) 0%, rgba(243, 242, 237, 0.91) 68%, rgba(243, 242, 237, 0) 100%);
+    transition: opacity 700ms ease;
+}
+
+.station-entry-overlay__grain {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    opacity: 0.23;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+}
+
+.station-entry-overlay__frame {
+    position: absolute;
+    z-index: 5;
+    inset: 9px;
+    border: 1px solid rgba(23, 23, 23, 0.72);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.station-entry-overlay__header,
+.station-entry-overlay__intro,
+.station-entry-overlay__journey,
+.station-entry-overlay__footer,
+.station-entry-overlay__interior-copy {
+    position: absolute;
+    z-index: 4;
+    transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.station-entry-overlay__header {
+    top: clamp(28px, 4vh, 52px);
+    right: clamp(34px, 4vw, 72px);
+    left: clamp(38px, 4vw, 72px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    letter-spacing: 0.08em;
+}
+
+.station-entry-overlay__brand {
+    display: grid;
+    gap: 1px;
+}
+
+.station-entry-overlay__brand strong {
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    font-size: clamp(24px, 2vw, 34px);
+    line-height: 0.85;
+    letter-spacing: 0.12em;
+}
+
+.station-entry-overlay__brand span,
+.station-entry-overlay__study {
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.station-entry-overlay__study {
+    text-align: right;
+}
+
+.station-entry-overlay__study span {
+    color: #6f706e;
+}
+
+.station-entry-overlay__intro {
+    top: 15%;
+    left: clamp(44px, 5.2vw, 98px);
+    width: min(33vw, 460px);
+}
+
+.station-entry-overlay__eyebrow,
+.station-entry-overlay__subhead,
+.station-entry-overlay__role,
+.station-entry-overlay__body {
+    margin: 0;
+    font-size: clamp(10px, 0.75vw, 13px);
+    line-height: 1.62;
+    letter-spacing: 0.08em;
+}
+
+.station-entry-overlay__eyebrow {
+    margin-bottom: clamp(9px, 1.5vh, 18px);
+    font-size: clamp(12px, 1vw, 17px);
+    letter-spacing: 0.22em;
+}
+
+.station-entry-overlay__intro h1 {
+    margin: 0;
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    font-size: clamp(62px, 7.2vw, 126px);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.station-entry-overlay__subhead {
+    margin-top: clamp(14px, 2.2vh, 24px);
+    font-weight: 500;
+}
+
+.station-entry-overlay__rule {
+    width: 46px;
+    height: 1px;
+    margin: clamp(16px, 2.7vh, 28px) 0;
+    background: #171717;
+}
+
+.station-entry-overlay__role {
+    font-weight: 500;
+}
+
+.station-entry-overlay__body {
+    margin-top: clamp(16px, 2.4vh, 26px);
+    color: #454644;
+}
+
+.station-entry-overlay__journey {
+    bottom: clamp(52px, 8vh, 88px);
+    left: clamp(44px, 5.2vw, 98px);
+    display: grid;
+    gap: 18px;
+    width: min(40vw, 620px);
+}
+
+.station-entry-overlay__board {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: clamp(9px, 0.72vw, 12px);
+    letter-spacing: 0.09em;
+}
+
+.station-entry-overlay__mouse {
+    position: relative;
+    width: 20px;
+    height: 32px;
+    border: 1px solid #171717;
+    border-radius: 12px;
+}
+
+.station-entry-overlay__mouse::after {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 1px;
+    height: 7px;
+    content: '';
+    background: #171717;
+    animation: lineart-scroll 1.8s ease-in-out infinite;
+}
+
+.station-entry-overlay__journey ol {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.station-entry-overlay__journey li {
+    position: relative;
+    flex: 1;
+    padding-top: 9px;
+    border-top: 1px solid rgba(23, 23, 23, 0.24);
+    color: rgba(23, 23, 23, 0.35);
+    font-size: 9px;
+    transition: color 350ms ease, border-color 350ms ease;
+}
+
+.station-entry-overlay__journey li::before {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    content: '';
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.station-entry-overlay__journey li.is-active {
+    color: #171717;
+    border-color: #171717;
+}
+
+.station-entry-overlay__journey li span,
+.station-entry-overlay__journey li small {
+    display: block;
+}
+
+.station-entry-overlay__journey li small {
+    margin-top: 3px;
+    font-size: 9px;
+}
+
+.station-entry-overlay__footer {
+    right: clamp(32px, 3vw, 58px);
+    bottom: clamp(22px, 3vh, 34px);
+    left: clamp(32px, 3vw, 58px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding-top: 10px;
+    border-top: 1px solid rgba(23, 23, 23, 0.56);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+}
+
+.station-entry-overlay__footer > :last-child {
+    text-align: right;
+}
+
+.station-entry-overlay__phase b {
+    font-weight: 600;
+}
+
+.station-entry-overlay__interior-copy {
+    top: 17%;
+    left: 7%;
+    display: grid;
+    gap: 12px;
+    width: min(30vw, 420px);
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+}
+
+.station-entry-overlay__interior-copy span,
+.station-entry-overlay__interior-copy p {
+    margin: 0;
+    font-size: clamp(9px, 0.72vw, 12px);
+    letter-spacing: 0.1em;
+}
+
+.station-entry-overlay__interior-copy strong {
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    font-size: clamp(48px, 5.8vw, 92px);
+    font-weight: 600;
+    line-height: 0.9;
+}
+
+.station-entry-overlay[data-scene-phase='approach'] .station-entry-overlay__paper,
+.station-entry-overlay[data-scene-phase='door'] .station-entry-overlay__paper,
+.station-entry-overlay[data-scene-phase='boarding'] .station-entry-overlay__paper,
+.station-entry-overlay[data-scene-phase='interior'] .station-entry-overlay__paper {
+    opacity: 0.25;
+}
+
+.station-entry-overlay[data-scene-phase='approach'] .station-entry-overlay__intro,
+.station-entry-overlay[data-scene-phase='door'] .station-entry-overlay__intro,
+.station-entry-overlay[data-scene-phase='boarding'] .station-entry-overlay__intro,
+.station-entry-overlay[data-scene-phase='interior'] .station-entry-overlay__intro {
+    opacity: 0;
+    transform: translateX(-25px);
+    pointer-events: none;
+}
+
+.station-entry-overlay[data-scene-phase='interior'] .station-entry-overlay__paper {
+    opacity: 0.93;
+}
+
+.station-entry-overlay[data-scene-phase='interior'] .station-entry-overlay__interior-copy {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.station-entry-overlay[data-scene-phase='interior'] .station-entry-overlay__board {
+    opacity: 0;
+}
+
+@keyframes lineart-scroll {
+    0%, 100% { transform: translate(-50%, 0); opacity: 0.25; }
+    50% { transform: translate(-50%, 8px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+    .station-entry-overlay__paper {
+        width: 52%;
+        min-width: 330px;
+    }
+
+    .station-entry-overlay__intro {
+        top: 17%;
+        width: min(47vw, 360px);
+    }
+
+    .station-entry-overlay__intro h1 {
+        font-size: clamp(56px, 10vw, 82px);
+    }
+
+    .station-entry-overlay__body {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .station-entry-overlay {
+        min-height: 520px;
+    }
+
+    .station-entry-overlay__paper {
+        top: 0;
+        width: 100%;
+        min-width: 0;
+        height: 61%;
+        background: linear-gradient(180deg, rgba(243, 242, 237, 0.98) 0%, rgba(243, 242, 237, 0.84) 72%, rgba(243, 242, 237, 0) 100%);
+    }
+
+    .station-entry-overlay__frame {
+        inset: 6px;
+        border-radius: 7px;
+    }
+
+    .station-entry-overlay__header {
+        top: 24px;
+        right: 25px;
+        left: 25px;
+    }
+
+    .station-entry-overlay__study {
+        font-size: 8px;
+    }
+
+    .station-entry-overlay__intro {
+        top: 14%;
+        left: 25px;
+        width: calc(100% - 50px);
+    }
+
+    .station-entry-overlay__eyebrow {
+        font-size: 10px;
+    }
+
+    .station-entry-overlay__intro h1 {
+        font-size: clamp(55px, 18vw, 78px);
+        line-height: 0.82;
+    }
+
+    .station-entry-overlay__subhead,
+    .station-entry-overlay__role {
+        font-size: 9px;
+    }
+
+    .station-entry-overlay__rule {
+        margin: 14px 0;
+    }
+
+    .station-entry-overlay__journey {
+        bottom: 58px;
+        left: 25px;
+        width: calc(100% - 50px);
+        gap: 12px;
+    }
+
+    .station-entry-overlay__journey li small {
+        display: none;
+    }
+
+    .station-entry-overlay__footer {
+        right: 20px;
+        bottom: 18px;
+        left: 20px;
+        grid-template-columns: auto 1fr;
+    }
+
+    .station-entry-overlay__footer > :first-child {
+        display: none;
+    }
+
+    .station-entry-overlay__phase {
+        text-align: left;
+    }
+
+    .station-entry-overlay__interior-copy {
+        top: 16%;
+        left: 25px;
+        width: calc(100% - 50px);
+    }
+
+    .station-entry-overlay__interior-copy strong {
+        font-size: 16vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .station-entry-overlay__mouse::after {
+        animation: none;
+    }
+
+    .station-entry-overlay__header,
+    .station-entry-overlay__intro,
+    .station-entry-overlay__journey,
+    .station-entry-overlay__footer,
+    .station-entry-overlay__interior-copy {
+        transition-duration: 0.01ms;
+    }
+}

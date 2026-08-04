@@ -1,0 +1,459 @@
+:root {
+    color: #b29a79;
+    background: #080806;
+    font-family: "Courier New", "Noto Sans Mono", monospace;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#station-entry-retro-prototype {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #080806;
+}
+
+button {
+    font: inherit;
+}
+
+.retro-station {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+}
+
+.retro-station::before,
+.retro-station::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    content: "";
+}
+
+.retro-station::before {
+    background:
+        linear-gradient(90deg, rgba(6, 6, 5, 0.95) 0%, rgba(6, 6, 5, 0.86) 24%, rgba(6, 6, 5, 0.3) 46%, transparent 66%),
+        linear-gradient(180deg, rgba(7, 6, 5, 0.35), transparent 25%, transparent 72%, rgba(7, 6, 5, 0.58));
+}
+
+.retro-station::after {
+    background:
+        radial-gradient(circle at 65% 45%, transparent 0 25%, rgba(3, 3, 2, 0.14) 68%, rgba(3, 3, 2, 0.48) 100%),
+        repeating-linear-gradient(0deg, rgba(255, 230, 190, 0.018) 0 1px, transparent 1px 4px);
+    mix-blend-mode: multiply;
+}
+
+.retro-station canvas {
+    display: block;
+}
+
+.retro-interface {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    color: #ab9473;
+    letter-spacing: 0.1em;
+}
+
+.retro-brand {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.retro-brand strong {
+    color: #c0a277;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: -0.08em;
+}
+
+.retro-brand span {
+    color: #786a57;
+    font-size: 8px;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+}
+
+.retro-sound {
+    position: absolute;
+    top: 24px;
+    right: 30px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #756857;
+    font-size: 8px;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-align: right;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.retro-sound strong {
+    color: #a7906e;
+    font-weight: 400;
+}
+
+.retro-sound i {
+    width: 20px;
+    height: 17px;
+    background: repeating-linear-gradient(90deg, #6e604e 0 2px, transparent 2px 5px);
+    mask-image: linear-gradient(180deg, transparent 5%, #000 28%, #000 72%, transparent 95%);
+}
+
+.retro-intro {
+    position: absolute;
+    top: 12.5%;
+    left: 5.2%;
+    display: flex;
+    flex-direction: column;
+    width: min(34vw, 490px);
+}
+
+.retro-intro__eyebrow {
+    margin-bottom: 18px;
+    color: #a48d69;
+    font-size: clamp(10px, 0.9vw, 14px);
+    letter-spacing: 0.38em;
+}
+
+.retro-intro h1 {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    color: #a89270;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(70px, 8.4vw, 142px);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 rgba(255, 220, 170, 0.08);
+}
+
+.retro-intro h1 span:last-child {
+    font-size: 0.54em;
+    letter-spacing: -0.015em;
+}
+
+.retro-intro__subtitle {
+    margin: 24px 0 0;
+    color: #876f50;
+    font-size: clamp(8px, 0.72vw, 11px);
+    letter-spacing: 0.16em;
+}
+
+.retro-intro__facts {
+    display: grid;
+    gap: 8px;
+    margin: clamp(30px, 4vh, 48px) 0 0;
+    padding: 0;
+    color: #8f7b60;
+    font-size: clamp(8px, 0.72vw, 11px);
+    line-height: 1.25;
+    list-style: none;
+}
+
+.retro-intro__description {
+    max-width: 350px;
+    margin: clamp(24px, 3vh, 34px) 0 0;
+    color: #726453;
+    font-size: clamp(8px, 0.7vw, 10px);
+    line-height: 1.65;
+    letter-spacing: 0.07em;
+}
+
+.retro-begin {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    align-items: flex-start;
+    width: max-content;
+    margin-top: clamp(24px, 3.4vh, 38px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #b19670;
+    font-size: clamp(9px, 0.75vw, 11px);
+    letter-spacing: 0.11em;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.retro-begin:disabled {
+    cursor: wait;
+    opacity: 0.62;
+}
+
+.retro-begin i {
+    position: relative;
+    width: 22px;
+    height: 36px;
+    border: 1px solid #a58762;
+    border-radius: 13px;
+}
+
+.retro-begin i b {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 2px;
+    height: 7px;
+    transform: translateX(-50%);
+    background: #b69669;
+}
+
+.retro-clock {
+    position: absolute;
+    top: 13.5%;
+    left: 62%;
+    width: clamp(78px, 8vw, 128px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border: 8px solid #352b21;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #aa9067 0 5%, transparent 6%),
+        repeating-conic-gradient(from -1deg, #392f24 0 1deg, transparent 1deg 15deg),
+        radial-gradient(circle, #a8926f 0 55%, #786548 76%, #2d251d 78%);
+    box-shadow: 0 0 0 2px #756045, 0 7px 22px rgba(0, 0, 0, 0.6);
+}
+
+.retro-clock__hour,
+.retro-clock__minute {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: 2px;
+    transform-origin: bottom;
+    background: #211b15;
+}
+
+.retro-clock__hour {
+    height: 24%;
+    transform: translateX(-50%) rotate(25deg);
+}
+
+.retro-clock__minute {
+    height: 34%;
+    transform: translateX(-50%) rotate(188deg);
+}
+
+.retro-clock b {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #2b2118;
+}
+
+.retro-departure {
+    position: absolute;
+    top: 28%;
+    left: 53.5%;
+    display: grid;
+    min-width: 180px;
+    padding: 13px 15px 10px;
+    border: 2px solid #3d3022;
+    background: rgba(12, 10, 8, 0.82);
+    box-shadow: inset 0 0 0 1px rgba(128, 98, 59, 0.38), 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.retro-departure span,
+.retro-track span {
+    margin-bottom: 7px;
+    color: #746047;
+    font-size: 8px;
+}
+
+.retro-departure strong {
+    color: #b09671;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.retro-departure small {
+    margin: 9px -15px -10px;
+    padding: 5px 14px;
+    border-top: 1px solid #4b3a29;
+    color: #746047;
+    font-size: 7px;
+}
+
+.retro-track {
+    position: absolute;
+    top: 22%;
+    right: 4%;
+    display: grid;
+    justify-items: center;
+    min-width: 76px;
+    padding: 10px 10px 12px;
+    border: 2px solid #392c20;
+    background: rgba(12, 10, 8, 0.8);
+}
+
+.retro-track strong {
+    color: #8c704e;
+    font-family: Georgia, serif;
+    font-size: 33px;
+    font-weight: 400;
+    line-height: 0.9;
+}
+
+.retro-track i {
+    position: absolute;
+    top: 50%;
+    right: -15px;
+    width: 9px;
+    height: 9px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: #932f26;
+    box-shadow: 0 0 0 4px #2e2119, 0 0 12px #a23a2e;
+}
+
+.retro-reticle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(176, 149, 107, 0.5);
+    border-radius: 50%;
+}
+
+.retro-footer {
+    position: absolute;
+    right: 28px;
+    bottom: 18px;
+    left: 28px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 13px;
+    border-top: 1px solid rgba(120, 95, 65, 0.25);
+    color: #594d3e;
+    font-size: 7px;
+}
+
+@media (max-width: 760px) {
+    .retro-station::before {
+        background:
+            linear-gradient(180deg, rgba(6, 6, 5, 0.83) 0%, rgba(6, 6, 5, 0.28) 42%, transparent 65%),
+            linear-gradient(90deg, rgba(6, 6, 5, 0.64), transparent 78%);
+    }
+
+    .retro-brand {
+        top: 20px;
+        left: 20px;
+    }
+
+    .retro-sound {
+        top: 20px;
+        right: 20px;
+    }
+
+    .retro-intro {
+        top: 12%;
+        left: 20px;
+        width: calc(100% - 40px);
+    }
+
+    .retro-intro__eyebrow {
+        margin-bottom: 12px;
+        font-size: 9px;
+    }
+
+    .retro-intro h1 {
+        font-size: clamp(58px, 19vw, 80px);
+    }
+
+    .retro-intro h1 span:last-child {
+        font-size: 0.49em;
+    }
+
+    .retro-intro__subtitle {
+        margin-top: 17px;
+        font-size: 7px;
+    }
+
+    .retro-intro__facts {
+        gap: 6px;
+        margin-top: 22px;
+        font-size: 8px;
+    }
+
+    .retro-intro__description {
+        display: none;
+    }
+
+    .retro-begin {
+        position: fixed;
+        bottom: 56px;
+        left: 50%;
+        align-items: center;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .retro-clock,
+    .retro-departure {
+        display: none;
+    }
+
+    .retro-track {
+        top: auto;
+        right: 20px;
+        bottom: 112px;
+        min-width: 63px;
+    }
+
+    .retro-track strong {
+        font-size: 27px;
+    }
+
+    .retro-footer {
+        right: 20px;
+        bottom: 15px;
+        left: 20px;
+    }
+
+    .retro-footer span:first-child {
+        display: none;
+    }
+
+    .retro-footer span:last-child {
+        margin-left: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
