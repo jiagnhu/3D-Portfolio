@@ -204,11 +204,23 @@ test('keeps each destination name visible as a side-door exit marker while ridin
     assert.match(portalSource, /side-door-destination-marker/);
 });
 
-test('requires a nearby side-door click before beginning the destination transition', () => {
+test('lets a visible side-door click begin arrival from any riding distance', () => {
+    const clickHandler = portalSource.slice(
+        portalSource.indexOf('const handleDoorClick'),
+        portalSource.indexOf('const handlePointerOver')
+    );
+    const requestHandler = controllerSource.slice(
+        controllerSource.indexOf('const handleDestinationRequest'),
+        controllerSource.indexOf('const handleIntent')
+    );
+
     assert.match(controllerSource, /destinationRequestRef/);
     assert.doesNotMatch(controllerSource, /useFrame\(\(\) => \{[\s\S]*startArrival/);
-    assert.match(portalSource, /CLICK TO OPEN/);
-    assert.match(portalSource, /onDestinationDoorRequest/);
+    assert.match(clickHandler, /journeyPhase === TRAIN_JOURNEY_PHASES\.RIDING/);
+    assert.match(clickHandler, /onDestinationDoorRequest\?\.\(destination\.id\)/);
+    assert.doesNotMatch(clickHandler, /isNear/);
+    assert.match(requestHandler, /startArrival\(destination\)/);
+    assert.doesNotMatch(requestHandler, /interactionDistance|camera\.position/);
 });
 
 test('gates scroll and parallax for artwork viewing without changing journey controller props', () => {

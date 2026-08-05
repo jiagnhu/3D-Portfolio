@@ -1,0 +1,95 @@
+<h2>生肖漫画乘客：选择呈现方式</h2>
+<p class="subtitle">三种方向都保持黑白线稿。重点比较空间感、漫画表现力和运行成本；点击卡片即可选择。</p>
+
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;">
+  <div class="card" data-choice="2d-cutout" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;background:#eee;">
+      <svg viewBox="0 0 360 250" role="img" aria-label="二维漫画立牌角色示意" style="display:block;width:100%;height:auto">
+        <rect width="360" height="250" fill="#f2f2ee"/>
+        <path d="M0 47H360M0 202H360M30 64V202M330 64V202" fill="none" stroke="#111" stroke-width="3"/>
+        <path d="M18 166H342L324 204H36Z" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M43 151H153V187H43ZM207 151H317V187H207Z" fill="#d7d7d2" stroke="#111" stroke-width="4"/>
+        <g stroke="#111" stroke-width="4" stroke-linejoin="round">
+          <path d="M77 145V101Q77 88 91 88H105Q119 88 119 102V151Z" fill="#fff"/>
+          <path d="M80 92Q73 68 93 60L99 46 105 61Q127 66 116 91Q100 106 80 92Z" fill="#fff"/>
+          <circle cx="91" cy="76" r="2.5" fill="#111"/><circle cx="107" cy="76" r="2.5" fill="#111"/>
+          <path d="M87 109L68 137M111 110L133 132M90 145L84 181M108 145L116 181" fill="none"/>
+          <path d="M235 151V108Q235 95 250 95H265Q279 95 279 110V151Z" fill="#fff"/>
+          <path d="M238 98Q226 75 244 64L248 47 257 61 269 49 270 68Q285 83 275 101Q255 111 238 98Z" fill="#fff"/>
+          <path d="M242 118L222 132M271 117L296 139M248 151L239 181M266 151L274 181" fill="none"/>
+        </g>
+        <path d="M98 44V181M257 45V181" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="180" y="226" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">FLAT PLANES · STRONG SILHOUETTES</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">A · 最轻量</div>
+      <h3>二维漫画立牌</h3>
+      <p>每名乘客是一张朝向固定的线稿平面。漫画感最强、成本最低，但侧看会显得扁平。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="3d-modular" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;background:#eee;">
+      <svg viewBox="0 0 360 250" role="img" aria-label="三维模块化角色示意" style="display:block;width:100%;height:auto">
+        <rect width="360" height="250" fill="#f2f2ee"/>
+        <path d="M0 47H360M0 202H360M30 64V202M330 64V202" fill="none" stroke="#111" stroke-width="3"/>
+        <path d="M18 166H342L324 204H36Z" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M43 151H153V187H43ZM207 151H317V187H207Z" fill="#d7d7d2" stroke="#111" stroke-width="4"/>
+        <g stroke="#111" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M75 107L99 92 124 107 117 151 84 151Z" fill="#ddd"/>
+          <path d="M99 92V151M75 107L99 120 124 107" fill="none"/>
+          <path d="M82 101Q78 77 94 66L100 49 108 66Q124 76 117 99L100 111Z" fill="#fff"/>
+          <path d="M84 150L76 181H91L101 151 111 181H126L116 150Z" fill="#bbb"/>
+          <path d="M236 107L258 94 282 108 276 151 245 151Z" fill="#fff"/>
+          <path d="M258 94V151M236 107L258 120 282 108" fill="none"/>
+          <path d="M240 101Q231 80 246 69L249 51 258 65 271 53 271 71Q284 84 277 102L258 112Z" fill="#ddd"/>
+          <path d="M245 150L237 181H252L259 151 270 181H285L275 150Z" fill="#bbb"/>
+        </g>
+        <path d="M101 122L64 133M257 122L299 137" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <text x="180" y="226" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">VOLUME · MODULAR PARTS · DEPTH</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">B · 空间感最强</div>
+      <h3>低多边形三维角色</h3>
+      <p>头、身体和服装由几何体拼装。任何角度都有体积，但要维持漫画表情和丰富服饰会使用更多部件。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid-comic" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;background:#eee;">
+      <svg viewBox="0 0 360 250" role="img" aria-label="混合式漫画角色示意" style="display:block;width:100%;height:auto">
+        <rect width="360" height="250" fill="#f2f2ee"/>
+        <path d="M0 47H360M0 202H360M30 64V202M330 64V202" fill="none" stroke="#111" stroke-width="3"/>
+        <path d="M18 166H342L324 204H36Z" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M43 151H153V187H43ZM207 151H317V187H207Z" fill="#d7d7d2" stroke="#111" stroke-width="4"/>
+        <g stroke="#111" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M74 109L99 94 125 108 117 151H83Z" fill="#ddd"/>
+          <path d="M99 94V151M74 109L99 121 125 108M82 129H117" fill="none"/>
+          <path d="M80 100Q73 75 91 63L96 44 104 61 115 49 116 66Q130 78 119 99Q102 113 80 100Z" fill="#fff" stroke-width="5"/>
+          <circle cx="93" cy="81" r="2.5" fill="#111"/><circle cx="108" cy="79" r="2.5" fill="#111"/><path d="M96 91Q103 96 110 89" fill="none"/>
+          <path d="M83 150L76 181H91L101 151 111 181H126L117 150Z" fill="#bbb"/>
+          <path d="M234 109L258 95 283 109 276 151H243Z" fill="#fff"/>
+          <path d="M258 95V151M234 109L258 121 283 109M243 132H276" fill="none"/>
+          <path d="M238 101Q227 79 244 67L247 48 257 63 269 50 270 69Q286 84 277 103Q258 114 238 101Z" fill="#fff" stroke-width="5"/>
+          <circle cx="251" cy="82" r="2.5" fill="#111"/><circle cx="267" cy="82" r="2.5" fill="#111"/><path d="M251 94Q259 89 268 94" fill="none"/>
+          <path d="M244 150L237 181H252L259 151 270 181H285L276 150Z" fill="#bbb"/>
+        </g>
+        <path d="M101 122L66 136M257 123L298 138" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <path d="M97 42Q104 31 112 42M266 48Q276 39 284 48" fill="none" stroke="#111" stroke-width="2"/>
+        <text x="180" y="226" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">3D BODY · ILLUSTRATED HEAD · INK DETAILS</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">C · 推荐</div>
+      <h3>三维身体＋漫画头部</h3>
+      <p>身体和座姿保留空间体积，生肖头部与服装细节使用醒目的漫画线稿。兼顾侧视效果、个性和实例复用。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;padding:16px 18px;border:1px solid #bbb;background:#fafaf7;">
+  <span class="label">判断标准</span>
+  <p style="margin:8px 0 0">以每节 8–12 名乘客、少量呼吸或晃腿动画、桌面与移动端同时稳定为前提。选择你希望在车厢里看到的视觉方向。</p>
+</div>

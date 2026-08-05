@@ -1,0 +1,70 @@
+<h2>生肖头部：选择漫画气质</h2>
+<p class="subtitle">以下都以虎生肖为例；最终十二种生肖共用同一套视觉语法，但年龄、神态和性格会变化。</p>
+
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;">
+  <div class="card" data-choice="friendly-rounded" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:10px;background:#f2f2ee;">
+      <svg viewBox="0 0 300 220" role="img" aria-label="圆润亲和的生肖漫画头部" style="display:block;width:100%;height:auto">
+        <path d="M75 77Q54 43 90 49L109 63Q150 41 191 63L210 49Q246 43 225 77Q247 106 232 151Q208 186 150 190Q92 186 68 151Q53 106 75 77Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M92 66L111 78M208 66L189 78M150 53V79M132 57L138 80M168 57L162 80" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="111" cy="116" rx="11" ry="14" fill="#111"/><ellipse cx="189" cy="116" rx="11" ry="14" fill="#111"/>
+        <circle cx="114" cy="112" r="3" fill="#fff"/><circle cx="192" cy="112" r="3" fill="#fff"/>
+        <path d="M137 143Q150 154 163 143M150 151V165M123 164Q150 182 177 164" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <path d="M93 139L48 130M94 149L45 153M207 139L252 130M206 149L255 153" stroke="#111" stroke-width="3"/>
+        <text x="150" y="211" text-anchor="middle" font-family="monospace" font-size="12">SOFT · FRIENDLY · YOUTHFUL</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">A</div>
+      <h3>圆润亲和</h3>
+      <p>表情清晰、距离较远也容易识别。整体更可爱，但容易让成年角色显得偏儿童化。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="editorial-comic" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:10px;background:#f2f2ee;">
+      <svg viewBox="0 0 300 220" role="img" aria-label="编辑漫画式生肖头部" style="display:block;width:100%;height:auto">
+        <path d="M78 79L69 49 108 66Q149 44 191 64L229 48 220 81Q240 111 226 151L194 183 150 191 106 181 73 150Q59 110 78 79Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M78 79L105 87M222 80L194 87M105 65L122 84M150 51V82M195 64L177 84" fill="none" stroke="#111" stroke-width="6" stroke-linecap="square"/>
+        <path d="M91 108Q111 94 131 109L111 123ZM169 109Q191 94 210 108L190 123Z" fill="#111" stroke="#111" stroke-width="3"/>
+        <circle cx="113" cy="111" r="3" fill="#fff"/><circle cx="188" cy="111" r="3" fill="#fff"/>
+        <path d="M133 139L150 147 168 138 159 158 143 158ZM142 161Q151 169 162 161" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M104 133L51 123M101 146L45 149M196 133L249 122M199 146L255 149" stroke="#111" stroke-width="3"/>
+        <path d="M95 165L111 154M205 165L189 154M127 177L150 184 174 176" fill="none" stroke="#777" stroke-width="3"/>
+        <text x="150" y="211" text-anchor="middle" font-family="monospace" font-size="12">GRAPHIC · EXPRESSIVE · AGE-FLEXIBLE</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">B · 推荐</div>
+      <h3>编辑漫画</h3>
+      <p>动物结构清楚，墨线简洁而有性格；最容易通过眼睛、轮廓和皱纹表达不同年龄与人物气质。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="gritty-ink" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:10px;background:#f2f2ee;">
+      <svg viewBox="0 0 300 220" role="img" aria-label="粗粝末世墨线生肖头部" style="display:block;width:100%;height:auto">
+        <path d="M76 79L66 47 107 65Q150 39 193 64L232 46 221 81Q245 112 226 153L193 184 149 193 104 180 69 149Q57 108 76 79Z" fill="#ddd" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M78 78L107 89M220 80L193 88M105 64L124 87M150 46V85M195 62L175 86" fill="none" stroke="#111" stroke-width="8"/>
+        <path d="M87 108Q111 91 134 110L109 126ZM166 110Q192 90 214 108L188 126Z" fill="#111"/>
+        <path d="M131 139L151 149 171 137 160 160 141 160ZM137 166Q151 177 167 165" fill="none" stroke="#111" stroke-width="6"/>
+        <g stroke="#777" stroke-width="2">
+          <path d="M85 96L116 74M71 124L119 96M72 141L118 118M88 166L126 131M215 96L184 74M229 124L181 96M228 141L182 118M211 166L174 132"/>
+          <path d="M112 173L131 151M124 183L143 163M189 173L169 151M176 184L158 163"/>
+        </g>
+        <path d="M101 138L42 124M98 151L38 155M199 138L258 123M202 151L263 155" stroke="#111" stroke-width="4"/>
+        <text x="150" y="211" text-anchor="middle" font-family="monospace" font-size="12">DENSE INK · WEATHERED · DRAMATIC</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <div class="label">C</div>
+      <h3>粗粝末世墨线</h3>
+      <p>压迫感和故事痕迹最强，适合疲惫旅客与维修场景；密集阴影可能抢走作品广告牌的视觉焦点。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;padding:16px 18px;border:1px solid #bbb;background:#fafaf7;">
+  <span class="label">已锁定的基础</span>
+  <p style="margin:8px 0 0">三维模块化身体、二维漫画头部、每节 8–12 人、多数静态定格、少量统一驱动的微动画。</p>
+</div>

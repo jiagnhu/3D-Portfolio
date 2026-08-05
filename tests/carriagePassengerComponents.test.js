@@ -32,6 +32,7 @@ test('keeps one optional animated root and none in LOW', () => {
 test('shares one transparent full-character atlas instead of 3D passenger geometry', () => {
     assert.match(resourcesSource, /zodiacPassengers:\s*loadManagedTexture\(ZODIAC_PASSENGER_ATLAS_PATH\)/);
     assert.match(resourcesSource, /zodiacPassengers:\s*createPassengerAtlasMaterial\(textures\.zodiacPassengers\)/);
+    assert.match(resourcesSource, /texture\.anisotropy = 8/);
     assert.match(passengerSource, /material=\{resources\.materials\.zodiacPassengers\}/);
     assert.doesNotMatch(resourcesSource, /passengerBody|CapsuleGeometry/);
 });
@@ -42,6 +43,7 @@ test('fades one hovered passenger from grayscale to atlas color without click be
     assert.match(atlasBatchSource, /onPointerOver/);
     assert.match(atlasBatchSource, /onPointerOut/);
     assert.match(atlasMaterialSource, /createPassengerAtlasMaterial/);
+    assert.match(atlasMaterialSource, /pow\(luminance, 0\.7\)/);
     assert.match(atlasMaterialSource, /mix\(grayscale, sampled\.rgb, vColorMix\)/);
     assert.doesNotMatch(passengerSource, /onSelect/);
 });

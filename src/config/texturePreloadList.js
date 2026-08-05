@@ -42,6 +42,7 @@ export const CORRIDOR_TEXTURES = [
     '/textures/corridor/texturadoprogow.webp',
     '/textures/corridor/texturadrewnadonozekbiurka.webp',
     '/textures/corridor/floor_wood.webp',
+    '/textures/train/doors/liminal-door-decal.webp',
     '/textures/corridor/ceiling_texture.webp',
     '/textures/corridor/avatar_sketch.webp',
     // Double doors (end of corridor)

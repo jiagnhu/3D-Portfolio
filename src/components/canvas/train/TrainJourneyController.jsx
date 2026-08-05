@@ -265,14 +265,9 @@ const TrainJourneyController = ({
         const destination = TRAIN_DESTINATIONS.find(({ id }) => id === destinationId);
         if (!destination) return false;
 
-        const doorWorldZ = getTrainDestinationWorldZ(destination);
-        if (Math.abs(camera.position.z - doorWorldZ) > destination.interactionDistance) {
-            return false;
-        }
-
         startArrival(destination);
         return true;
-    }, [active, camera, startArrival]);
+    }, [active, startArrival]);
 
     const handleIntent = useCallback((intent) => {
         if (

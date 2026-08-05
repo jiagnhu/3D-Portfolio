@@ -1,13 +1,14 @@
 import {
-    getCarriageNumberDisplayLayout,
-    getCarriageSeatAnchors,
-    isFurnishingPlacementClear
+    getCarriageDoorLocalZ,
+    getCarriageSeatAnchors
 } from '../utils/trainCarriageGeometry.js';
 
 export const ZODIAC_FAMILIES = Object.freeze([
     'rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake',
     'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'
 ]);
+
+export const ZODIAC_TIERS = Object.freeze(['human', 'earth', 'heaven']);
 
 const SEATED_SPRITE_ANCHORS = Object.freeze([
     [[0.47, 0.26], [0.52, 0.26]],
@@ -27,7 +28,7 @@ const SEATED_SPRITE_ANCHORS = Object.freeze([
 )));
 
 const PASSENGER_SPRITE_PROFILES = Object.freeze(ZODIAC_FAMILIES.map((_, zodiacIndex) => {
-    const sourceFacing = zodiacIndex < 6 ? 1 : -1;
+    const sourceFacing = 1;
     return Object.freeze([
         Object.freeze({ sourceFacing, seatAnchor: SEATED_SPRITE_ANCHORS[zodiacIndex][0] }),
         Object.freeze({ sourceFacing, seatAnchor: SEATED_SPRITE_ANCHORS[zodiacIndex][1] }),
@@ -87,37 +88,37 @@ export const getPassengerSpriteAtlasRect = (zodiacIndex, variant) => {
     ]);
 };
 
-const getStandingAnchors = ({ length, door, reservedPlacements }) => {
-    const display = getCarriageNumberDisplayLayout(length, 3.5, 0.14);
-    const context = {
-        length,
-        door,
-        displayRanges: [{
-            side: 'right',
-            centerZ: display.position[2],
-            halfZ: display.width / 2
-        }]
-    };
-    return [
-        { id: 'standing-left-forward', side: 'left', position: [-2.88, -1.65, 4.2] },
-        { id: 'standing-right-forward', side: 'right', position: [2.88, -1.65, 4.2] },
-        { id: 'standing-left-rear', side: 'left', position: [-2.88, -1.65, -4.2] },
-        { id: 'standing-right-rear', side: 'right', position: [2.88, -1.65, -4.2] }
-    ].map((item) => Object.freeze({
-        ...item,
-        bayId: null,
-        seatIndex: null,
-        posture: 'standing',
-        category: 'floor',
-        surface: 'floor',
-        bounds: Object.freeze([0.58, 1.55, 0.52]),
-        rotation: Object.freeze([0, 0, 0]),
-        scale: Object.freeze([1, 1, 1]),
-        position: Object.freeze(item.position)
-    })).filter((anchor) => (
-        isFurnishingPlacementClear(anchor, context)
+const freezeStandingAnchor = (item) => Object.freeze({
+    ...item,
+    bayId: null,
+    seatIndex: null,
+    posture: 'standing',
+    category: 'floor',
+    surface: 'floor',
+    bounds: Object.freeze([0.52, 1.55, 0.46]),
+    rotation: Object.freeze([0, 0, 0]),
+    scale: Object.freeze([1, 1, 1]),
+    position: Object.freeze(item.position)
+});
+
+const getStandingAnchors = ({ length, door, reservedPlacements, random }) => {
+    const doorZ = getCarriageDoorLocalZ(door, length);
+    const interactionPairs = [-12, -8, -4.4, 4.4, 8, 12].map((z, pairIndex) => (
+        [-1, 1].map((direction) => freezeStandingAnchor({
+            id: `aisle-${pairIndex}-${direction < 0 ? 'left' : 'right'}`,
+            side: direction < 0 ? 'left' : 'right',
+            zone: 'aisle',
+            interactionId: `aisle-ritual-${pairIndex}`,
+            interactionRole: direction < 0 ? 'challenger' : 'judge',
+            position: [direction * 0.95, -1.65, z]
+        }))
+    )).filter((pair) => pair.every((anchor) => (
+        (Math.abs(anchor.position[2]) + anchor.bounds[2]) <= ((length / 2) - 2.5)
+        && (!door || Math.abs(anchor.position[2] - doorZ) > 3.2)
         && !reservedPlacements.some((item) => passengerPlacementOverlaps(anchor, item))
-    ));
+    )));
+
+    return Object.freeze(shuffled(interactionPairs, random));
 };
 
 export const getCarriagePassengerConfig = (carriageConfig, {
@@ -132,30 +133,36 @@ export const getCarriagePassengerConfig = (carriageConfig, {
     let anchors = shuffled(getCarriageSeatAnchors({
         length,
         door
-    }).filter((seat) => !reservedPlacements.some((item) => passengerPlacementOverlaps(seat, item))), random);
-    const requestedCount = lowDetail ? 4 + (segmentIndex % 3) : 8 + (segmentIndex % 5);
-    const densityStandingCount = Math.max(0, requestedCount - anchors.length);
-    const serviceStandingCount = !lowDetail && segmentIndex % 4 === 1 ? 2 : 0;
-    const requestedStandingCount = lowDetail
-        ? 0
-        : Math.min(2, Math.max(densityStandingCount, serviceStandingCount));
-    const standingAnchors = shuffled(getStandingAnchors({
+    }).filter((seat) => !reservedPlacements.some((item) => passengerPlacementOverlaps(seat, item)))
+        .map((seat) => Object.freeze({ ...seat, posture: 'seated' })), random);
+    const requestedCount = lowDetail
+        ? 8 + ((segmentIndex % 3) * 2)
+        : 16 + ((segmentIndex % 5) * 2);
+    const standingInteractionPairs = getStandingAnchors({
         length,
         door,
-        reservedPlacements: standingClearancePlacements
-    }), random).slice(0, requestedStandingCount);
-    const passengerCount = Math.min(requestedCount, anchors.length + standingAnchors.length);
-    const needsAdjacentScene = !lowDetail && (
-        segmentIndex % 2 === 1
-        || (passengerCount >= 10 && segmentIndex % 3 === 0)
+        reservedPlacements: standingClearancePlacements,
+        random
+    });
+    const requestedStandingCount = lowDetail
+        ? 0
+        : Math.max(4, requestedCount - anchors.length);
+    const standingPairCount = Math.min(
+        Math.ceil(requestedStandingCount / 2),
+        standingInteractionPairs.length
     );
-    if (needsAdjacentScene && passengerCount >= 2) {
+    const standingAnchors = standingInteractionPairs
+        .slice(0, standingPairCount)
+        .flat();
+    const passengerCount = Math.min(requestedCount, anchors.length + standingAnchors.length);
+    if (!lowDetail && passengerCount >= 2) {
         let pair = null;
         for (let first = 0; first < anchors.length && !pair; first += 1) {
             const second = anchors.findIndex((anchor, index) => (
                 index > first
-                && anchor.bayId === anchors[first].bayId
-                && Math.abs(anchor.seatIndex - anchors[first].seatIndex) === 1
+                && anchor.side !== anchors[first].side
+                && anchor.seatIndex === anchors[first].seatIndex
+                && anchor.position[2] === anchors[first].position[2]
             ));
             if (second > first) pair = [first, second];
         }
@@ -182,13 +189,15 @@ export const getCarriagePassengerConfig = (carriageConfig, {
         const zodiacIndex = ZODIAC_FAMILIES.indexOf(zodiacOrder[index % zodiacOrder.length]);
         const themeLinked = index < themeCount;
         const themeOutfits = THEME_OUTFITS[roomId] ?? GENERIC_OUTFITS;
-        const spriteVariant = anchors[index].posture === 'standing'
-            ? 2
-            : (index + segmentIndex) % 2;
+        const tier = anchors[index].posture === 'standing'
+            ? 'heaven'
+            : ZODIAC_TIERS[(index + segmentIndex) % 2];
+        const spriteVariant = ZODIAC_TIERS.indexOf(tier);
         characters.push({
             id: `passenger-${segmentIndex}-${index}`,
             zodiac: ZODIAC_FAMILIES[zodiacIndex],
             zodiacIndex,
+            tier,
             age: AGE_GROUPS[(index + segmentIndex) % AGE_GROUPS.length],
             presentation: PRESENTATIONS[(index + (segmentIndex * 2)) % PRESENTATIONS.length],
             build: BUILDS[(index + segmentIndex) % BUILDS.length],
@@ -196,11 +205,13 @@ export const getCarriagePassengerConfig = (carriageConfig, {
                 ? themeOutfits[index % themeOutfits.length]
                 : GENERIC_OUTFITS[(index + segmentIndex) % GENERIC_OUTFITS.length],
             pose: anchors[index].posture === 'standing'
-                ? 'waiting'
+                ? (anchors[index].interactionRole ?? 'waiting')
                 : POSES[(index + (segmentIndex * 3)) % POSES.length],
             prop: ['book', 'bag', 'bottle', 'ticket', null][(index + segmentIndex) % 5],
             themeLinked,
-            animated: !lowDetail && index === passengerCount - 1,
+            interactionId: anchors[index].interactionId ?? null,
+            interactionRole: anchors[index].interactionRole ?? null,
+            animated: false,
             anchor: anchors[index],
             spriteVariant,
             spriteAtlasRect: getPassengerSpriteAtlasRect(zodiacIndex, spriteVariant),
@@ -208,41 +219,74 @@ export const getCarriagePassengerConfig = (carriageConfig, {
         });
     }
 
-    if (!lowDetail && characters.length >= 10 && segmentIndex % 3 === 0) {
-        const companionIndex = characters.findIndex((person, index) => (
-            index > 0
-            && person.anchor.bayId === characters[0].anchor.bayId
-            && Math.abs(person.anchor.seatIndex - characters[0].anchor.seatIndex) === 1
-        ));
-        if (companionIndex > 0 && companionIndex !== 1) {
-            const secondAnchor = characters[1].anchor;
-            characters[1] = { ...characters[1], anchor: characters[companionIndex].anchor };
-            characters[companionIndex] = { ...characters[companionIndex], anchor: secondAnchor };
-        }
-        const adult = { ...characters[0], age: 'adult', pose: 'caring-companion', animated: false };
-        const child = {
-            ...characters[1],
-            age: 'child',
-            pose: 'travelling-companion',
-            animated: false
-        };
+    if (!lowDetail && characters.length >= 2) {
+        const first = characters[0];
+        const second = characters[1];
         if (
-            child.anchor.bayId === adult.anchor.bayId
-            && Math.abs(child.anchor.seatIndex - adult.anchor.seatIndex) === 1
+            first.anchor.posture === 'seated'
+            && second.anchor.posture === 'seated'
+            && first.anchor.side !== second.anchor.side
+            && first.anchor.position[2] === second.anchor.position[2]
         ) {
-            characters[0] = adult;
-            characters[1] = child;
+            const interactionId = `cross-aisle-exchange-${segmentIndex}`;
+            characters[0] = {
+                ...first,
+                pose: 'offering-token',
+                interactionId,
+                interactionRole: 'initiator',
+                animated: false
+            };
+            characters[1] = {
+                ...second,
+                pose: 'receiving-token',
+                interactionId,
+                interactionRole: 'observer',
+                animated: false
+            };
+        }
+    }
+
+    if (!lowDetail && characters.length >= 10 && segmentIndex % 3 === 0) {
+        let companionPair = null;
+        for (let first = 0; first < characters.length && !companionPair; first += 1) {
+            if (characters[first].interactionId) continue;
+            const second = characters.findIndex((person, index) => (
+                index > first
+                && !person.interactionId
+                && person.anchor.bayId === characters[first].anchor.bayId
+                && Math.abs(person.anchor.seatIndex - characters[first].anchor.seatIndex) === 1
+            ));
+            if (second > first) companionPair = [first, second];
+        }
+        if (companionPair) {
+            const [adultIndex, childIndex] = companionPair;
+            const interactionId = `travelling-companions-${segmentIndex}`;
+            characters[adultIndex] = {
+                ...characters[adultIndex],
+                age: 'adult',
+                pose: 'caring-companion',
+                interactionId,
+                interactionRole: 'guardian',
+                animated: false
+            };
+            characters[childIndex] = {
+                ...characters[childIndex],
+                age: 'child',
+                pose: 'travelling-companion',
+                interactionId,
+                interactionRole: 'ward',
+                animated: false
+            };
         }
     }
 
     if (!lowDetail && segmentIndex % 2 === 1) {
         let conversationPair = null;
         for (let first = 0; first < characters.length && !conversationPair; first += 1) {
-            if (characters[first].age === 'child' || characters[first].pose === 'caring-companion') continue;
+            if (characters[first].interactionId) continue;
             const second = characters.findIndex((person, index) => (
                 index > first
-                && person.age !== 'child'
-                && person.pose !== 'caring-companion'
+                && !person.interactionId
                 && person.anchor.bayId === characters[first].anchor.bayId
                 && Math.abs(person.anchor.seatIndex - characters[first].anchor.seatIndex) === 1
             ));
@@ -250,8 +294,36 @@ export const getCarriagePassengerConfig = (carriageConfig, {
         }
         if (conversationPair) {
             const [first, second] = conversationPair;
-            characters[first] = { ...characters[first], pose: 'conversation', animated: false };
-            characters[second] = { ...characters[second], pose: 'conversation', animated: false };
+            const interactionId = `bench-whisper-${segmentIndex}`;
+            characters[first] = {
+                ...characters[first],
+                pose: 'conversation',
+                interactionId,
+                interactionRole: 'speaker',
+                animated: false
+            };
+            characters[second] = {
+                ...characters[second],
+                pose: 'conversation',
+                interactionId,
+                interactionRole: 'listener',
+                animated: false
+            };
+        }
+    }
+
+    if (!lowDetail) {
+        let animatedIndex = characters.findIndex((person) => (
+            !person.interactionId && person.anchor.posture === 'seated'
+        ));
+        if (animatedIndex < 0) {
+            animatedIndex = characters.findIndex(({ anchor }) => anchor.posture === 'seated');
+        }
+        if (animatedIndex >= 0) {
+            characters[animatedIndex] = {
+                ...characters[animatedIndex],
+                animated: true
+            };
         }
     }
 

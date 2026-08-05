@@ -1,0 +1,62 @@
+<h2>墙面画面与放大画面的色彩关系</h2>
+<p class="subtitle">同一幅示意作品在车厢画框与中央查看层中的三种处理。点击选择你希望采用的方向。</p>
+
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;">
+  <div class="card" data-choice="monochrome-always" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:12px;background:#d8d8d3;">
+      <svg viewBox="0 0 320 220" style="display:block;width:100%" role="img" aria-label="缩略和放大都为黑白线稿">
+        <rect x="10" y="18" width="124" height="82" fill="#eee" stroke="#111" stroke-width="4"/>
+        <rect x="20" y="28" width="104" height="62" fill="#fff" stroke="#111" stroke-width="2"/>
+        <path d="M23 72Q52 33 76 69T121 48M20 81Q55 62 89 80T124 69" fill="none" stroke="#111" stroke-width="3"/>
+        <rect x="76" y="74" width="234" height="134" fill="#eee" stroke="#111" stroke-width="5"/>
+        <rect x="91" y="89" width="204" height="104" fill="#fff" stroke="#111" stroke-width="2"/>
+        <path d="M94 159Q147 94 192 151T292 111M91 176Q153 137 216 174T295 150" fill="none" stroke="#111" stroke-width="5"/>
+        <circle cx="144" cy="119" r="16" fill="none" stroke="#111" stroke-width="4"/>
+        <text x="20" y="119" font-family="monospace" font-size="10">IN CARRIAGE</text>
+        <text x="188" y="215" text-anchor="middle" font-family="monospace" font-size="10">ENLARGED</text>
+      </svg>
+    </div>
+    <div class="card-body"><div class="label">A</div><h3>始终黑白</h3><p>最统一、最克制；但名画与项目作品原本的色彩信息会完全丢失。</p></div>
+  </div>
+
+  <div class="card" data-choice="mono-frame-original-viewer" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:12px;background:#d8d8d3;">
+      <svg viewBox="0 0 320 220" style="display:block;width:100%" role="img" aria-label="车厢内黑白，放大后显示作品原色">
+        <defs><linearGradient id="sky-b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b75"/><stop offset=".48" stop-color="#4e88bd"/><stop offset="1" stop-color="#f0bd4f"/></linearGradient></defs>
+        <rect x="10" y="18" width="124" height="82" fill="#eee" stroke="#111" stroke-width="4"/>
+        <rect x="20" y="28" width="104" height="62" fill="#fff" stroke="#111" stroke-width="2"/>
+        <path d="M23 72Q52 33 76 69T121 48M20 81Q55 62 89 80T124 69" fill="none" stroke="#111" stroke-width="3"/>
+        <rect x="76" y="74" width="234" height="134" fill="#111" stroke="#111" stroke-width="5"/>
+        <rect x="91" y="89" width="204" height="104" fill="url(#sky-b)"/>
+        <path d="M91 164Q147 110 191 151T295 116V193H91Z" fill="#283d26"/>
+        <path d="M91 176Q153 137 216 174T295 150" fill="none" stroke="#f5d25e" stroke-width="5"/>
+        <circle cx="144" cy="119" r="16" fill="#f4cf54" opacity=".9"/>
+        <text x="20" y="119" font-family="monospace" font-size="10">IN CARRIAGE</text>
+        <text x="188" y="215" text-anchor="middle" font-family="monospace" font-size="10">ENLARGED</text>
+      </svg>
+    </div>
+    <div class="card-body"><div class="label">B · 推荐</div><h3>车厢黑白，放大原色</h3><p>远景保持列车线稿风格；主动点击后才释放作品原色，让查看行为更有奖励感。</p></div>
+  </div>
+
+  <div class="card" data-choice="muted-duotone" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:12px;background:#d8d8d3;">
+      <svg viewBox="0 0 320 220" style="display:block;width:100%" role="img" aria-label="缩略和放大都使用低饱和双色调">
+        <rect x="10" y="18" width="124" height="82" fill="#eee" stroke="#111" stroke-width="4"/>
+        <rect x="20" y="28" width="104" height="62" fill="#d7ccb4" stroke="#111" stroke-width="2"/>
+        <path d="M23 72Q52 33 76 69T121 48M20 81Q55 62 89 80T124 69" fill="none" stroke="#38566c" stroke-width="3"/>
+        <rect x="76" y="74" width="234" height="134" fill="#1d2d37" stroke="#111" stroke-width="5"/>
+        <rect x="91" y="89" width="204" height="104" fill="#d7ccb4"/>
+        <path d="M94 159Q147 94 192 151T292 111M91 176Q153 137 216 174T295 150" fill="none" stroke="#38566c" stroke-width="5"/>
+        <circle cx="144" cy="119" r="16" fill="#9a7750"/>
+        <text x="20" y="119" font-family="monospace" font-size="10">IN CARRIAGE</text>
+        <text x="188" y="215" text-anchor="middle" font-family="monospace" font-size="10">ENLARGED</text>
+      </svg>
+    </div>
+    <div class="card-body"><div class="label">C</div><h3>低饱和双色调</h3><p>画面始终带少量色彩、氛围柔和；但会改变当前项目严格的黑白视觉规则。</p></div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;padding:16px 18px;border:1px solid #bbb;background:#fafaf7;">
+  <span class="label">共同规则</span>
+  <p style="margin:8px 0 0">画框仍是黑白实体；颜色只影响画面内容。所有素材本地打包，打开查看层时不会发生网络请求。</p>
+</div>

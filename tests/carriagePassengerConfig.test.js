@@ -5,6 +5,7 @@ import { getCarriageFurnishingConfig } from '../src/config/carriageFurnishingCon
 import {
     CARRIAGE_PASSENGER_DRAW_CALL_BUDGET,
     ZODIAC_FAMILIES,
+    ZODIAC_TIERS,
     getCarriagePassengerConfig,
     getPassengerSpriteAtlasRect,
     getPassengerSpriteProfile,
@@ -58,7 +59,7 @@ test('uses all zodiac signs as repeatable families, not fixed people', () => {
     assert.ok(repeated);
 });
 
-test('assigns three deterministic paper-person variants to every zodiac family', () => {
+test('assigns one deterministic paper-person tier variant to every zodiac family', () => {
     const rects = ZODIAC_FAMILIES.flatMap((_, zodiacIndex) => (
         [0, 1, 2].map((variant) => getPassengerSpriteAtlasRect(zodiacIndex, variant))
     ));
@@ -66,14 +67,16 @@ test('assigns three deterministic paper-person variants to every zodiac family',
 
     for (let index = 0; index < 12; index += 1) {
         build(carriage(index % 4 === 0 ? 'gallery' : null, 'left', index)).characters
-            .forEach(({ anchor, spriteVariant, spriteAtlasRect }) => {
+            .forEach(({ tier, spriteVariant, spriteAtlasRect }) => {
                 assert.equal(spriteAtlasRect.length, 4);
-                assert.equal(spriteVariant === 2, anchor.posture === 'standing');
+                assert.equal(tier, ZODIAC_TIERS[spriteVariant]);
             });
     }
 });
 
 test('calibrates every paper-person variant with its source facing and seated hip anchor', () => {
+    const seatedAnchorYs = [];
+
     ZODIAC_FAMILIES.forEach((_, zodiacIndex) => {
         [0, 1, 2].forEach((variant) => {
             const spriteProfile = getPassengerSpriteProfile(zodiacIndex, variant);
@@ -83,16 +86,19 @@ test('calibrates every paper-person variant with its source facing and seated hi
             } else {
                 assert.equal(spriteProfile.seatAnchor.length, 2);
                 assert.ok(spriteProfile.seatAnchor[0] > 0 && spriteProfile.seatAnchor[0] < 1);
-                assert.ok(spriteProfile.seatAnchor[1] > 0 && spriteProfile.seatAnchor[1] < 0.5);
+                assert.ok(spriteProfile.seatAnchor[1] >= 0.2 && spriteProfile.seatAnchor[1] <= 0.34);
+                seatedAnchorYs.push(spriteProfile.seatAnchor[1]);
             }
         });
     });
+
+    assert.ok(new Set(seatedAnchorYs).size >= 8);
 });
 
 test('faces seated sprites into the aisle and moves each calibrated hip inward on the cushion', () => {
     const verify = (side) => {
         const inward = side === 'left' ? 1 : -1;
-        const seatInwardOffset = 0.18;
+        const seatInwardOffset = 0.8;
         const character = {
             id: `calibrated-${side}`,
             age: 'adult',
@@ -110,6 +116,7 @@ test('faces seated sprites into the aisle and moves each calibrated hip inward o
             }
         };
         const sprite = buildPassengerSprite(character);
+        assert.ok(sprite.scale[1] <= 2.1);
         const localHipX = (character.spriteProfile.seatAnchor[0] - 0.5) * sprite.scale[0];
         const localHipY = (character.spriteProfile.seatAnchor[1] - 0.5) * sprite.scale[1];
         const cosY = Math.cos(sprite.rotation[1]);
@@ -129,20 +136,20 @@ test('faces seated sprites into the aisle and moves each calibrated hip inward o
         worldHip.forEach((value, index) => {
             assert.ok(Math.abs(value - expectedHip[index]) < 1e-9);
         });
-        assert.ok(Math.abs(Math.abs(worldHip[0]) - 2.82) < 0.46);
+        assert.ok(Math.abs(Math.abs(worldHip[0]) - 2.82) < 0.9);
     };
 
     verify('left');
     verify('right');
 });
 
-test('keeps FULL and LOW density, animation, and draw calls within budget', () => {
+test('doubles FULL and LOW density while keeping animation and draw calls within budget', () => {
     const config = carriage('gallery', 'left', 0);
     const full = build(config, false);
     const low = build(config, true);
-    assert.ok(full.characters.length >= 8 && full.characters.length <= 12);
-    assert.ok(low.characters.length >= 4 && low.characters.length <= 6);
-    assert.ok(full.animatedCharacters.length <= 1);
+    assert.ok(full.characters.length >= 16 && full.characters.length <= 24);
+    assert.ok(low.characters.length >= 8 && low.characters.length <= 12);
+    assert.equal(full.animatedCharacters.length, 1);
     assert.equal(low.animatedCharacters.length, 0);
     assert.deepEqual(CARRIAGE_PASSENGER_DRAW_CALL_BUDGET, { full: 6, low: 2 });
     assert.equal(full.drawCalls, 6);
@@ -193,13 +200,37 @@ test('pairs every child with an adult in the same seating bay', () => {
     }
 });
 
-test('builds deterministic adjacent conversation tableaux', () => {
-    for (let index = 1; index < 12; index += 2) {
+test('builds deterministic cross-aisle and standing interaction tableaux', () => {
+    for (let index = 0; index < 12; index += 1) {
         const people = build(carriage(null, null, index)).characters;
-        const speakers = people.filter(({ pose }) => pose === 'conversation');
-        assert.equal(speakers.length, 2);
-        assert.equal(speakers[0].anchor.bayId, speakers[1].anchor.bayId);
-        assert.equal(Math.abs(speakers[0].anchor.seatIndex - speakers[1].anchor.seatIndex), 1);
+        const scenes = people.filter(({ interactionId }) => interactionId).reduce((groups, person) => {
+            const members = groups.get(person.interactionId) ?? [];
+            groups.set(person.interactionId, [...members, person]);
+            return groups;
+        }, new Map());
+        assert.ok(scenes.size >= 2);
+        scenes.forEach((members) => assert.equal(members.length, 2));
+
+        const seatedScene = [...scenes.entries()].find(([interactionId]) => (
+            interactionId.startsWith('cross-aisle-exchange-')
+        ))?.[1];
+        assert.ok(seatedScene);
+        assert.notEqual(seatedScene[0].anchor.side, seatedScene[1].anchor.side);
+        assert.equal(seatedScene[0].anchor.position[2], seatedScene[1].anchor.position[2]);
+
+        const aisleScene = [...scenes.values()].find((members) => (
+            members.every(({ anchor }) => anchor.zone === 'aisle')
+        ));
+        assert.ok(aisleScene);
+        assert.equal(
+            people.filter(({ anchor }) => anchor.posture === 'standing')
+                .every(({ interactionId }) => Boolean(interactionId)),
+            true
+        );
+        aisleScene.forEach(({ anchor }) => {
+            assert.ok(Math.abs(anchor.position[0]) >= 0.7);
+            assert.ok(Math.abs(anchor.position[0]) <= 1);
+        });
     }
 });
 
@@ -212,7 +243,7 @@ test('keeps passengers out of occupied trace seats', () => {
     });
 });
 
-test('uses no more than two deterministic FULL standing service anchors and none in LOW', () => {
+test('uses deterministic FULL standing interactions in the aisle and none in LOW', () => {
     let standingSeen = false;
     for (let index = 0; index < 12; index += 1) {
         const config = carriage(index % 4 === 0 ? 'gallery' : null, 'left', index);
@@ -220,7 +251,9 @@ test('uses no more than two deterministic FULL standing service anchors and none
         const low = build(config, true);
         const standing = full.characters.filter(({ anchor }) => anchor.posture === 'standing');
         standingSeen ||= standing.length > 0;
-        assert.ok(standing.length <= 2);
+        assert.ok(standing.length >= 4 && standing.length <= 16);
+        assert.ok(standing.some(({ anchor }) => anchor.zone === 'aisle'));
+        standing.forEach((person) => assert.ok(buildPassengerSprite(person).scale[1] <= 1.8));
         assert.equal(low.characters.some(({ anchor }) => anchor.posture === 'standing'), false);
     }
     assert.equal(standingSeen, true);

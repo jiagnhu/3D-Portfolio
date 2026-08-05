@@ -1,5 +1,5 @@
 export const CARRIAGE_ARTWORK_ATLAS_PATH = '/textures/train/artwork/carriage-artwork-atlas.webp';
-export const ZODIAC_PASSENGER_ATLAS_PATH = '/textures/train/passengers/zodiac-passenger-atlas.webp';
+export const ZODIAC_PASSENGER_ATLAS_PATH = '/textures/train/passengers/zodiac-passenger-atlas-hd.webp';
 
 const atlasRect = (index) => Object.freeze([
     (index % 4) / 4,

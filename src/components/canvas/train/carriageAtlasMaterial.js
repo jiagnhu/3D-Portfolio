@@ -44,7 +44,8 @@ export const createPassengerAtlasMaterial = (texture) => new THREE.ShaderMateria
         void main() {
             vec4 sampled = texture2D(atlas, vAtlasUv);
             if (sampled.a < 0.08) discard;
-            vec3 grayscale = vec3(dot(sampled.rgb, vec3(0.299, 0.587, 0.114)));
+            float luminance = dot(sampled.rgb, vec3(0.299, 0.587, 0.114));
+            vec3 grayscale = vec3(0.16 + (pow(luminance, 0.7) * 0.8));
             gl_FragColor = vec4(mix(grayscale, sampled.rgb, vColorMix), sampled.a);
         }
     `,

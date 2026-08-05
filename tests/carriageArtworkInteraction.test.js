@@ -32,6 +32,7 @@ test('keeps combined passenger and artwork draw calls within new-feature budgets
 });
 
 const viewerSource = await read('src/components/ui/CarriageArtworkViewer.jsx');
+const viewerStyleSource = await read('src/styles/CarriageArtworkViewer.scss');
 const globalOverlaySource = await read('src/components/ui/GlobalOverlay.jsx');
 const sceneContextSource = await read('src/context/SceneContext.jsx');
 const screenReaderSource = await read('src/components/ui/TrainRouteScreenReaderOverlay.jsx');
@@ -45,6 +46,23 @@ test('renders an image-only accessible dialog with three close paths', () => {
     assert.match(viewerSource, /artwork\.originalPath/);
     assert.match(viewerSource, /artwork\.thumbnailPath/);
     assert.doesNotMatch(viewerSource, /description|projectUrl|pagination/);
+});
+
+test('keeps portrait and landscape artwork fully contained inside the dialog', () => {
+    const dialogRule = viewerStyleSource.slice(
+        viewerStyleSource.indexOf('.carriage-artwork-viewer__dialog'),
+        viewerStyleSource.indexOf('.carriage-artwork-viewer__image')
+    );
+    const imageRule = viewerStyleSource.slice(
+        viewerStyleSource.indexOf('.carriage-artwork-viewer__image'),
+        viewerStyleSource.indexOf('.carriage-artwork-viewer__close')
+    );
+
+    assert.match(dialogRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+    assert.match(dialogRule, /grid-template-rows:\s*minmax\(0,\s*1fr\)/);
+    assert.match(imageRule, /min-width:\s*0/);
+    assert.match(imageRule, /min-height:\s*0/);
+    assert.match(imageRule, /object-fit:\s*contain/);
 });
 
 test('delegates artwork content through the existing global overlay state', () => {

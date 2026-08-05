@@ -47,7 +47,7 @@ test('builds bounded local artwork and transparent paper-passenger atlases', asy
     const zodiacAtlas = await sharp(passengerPath).metadata();
     const passengerStats = await sharp(passengerPath).stats();
     assert.deepEqual([artworkAtlas.width, artworkAtlas.height], [2048, 2048]);
-    assert.deepEqual([zodiacAtlas.width, zodiacAtlas.height], [1536, 1536]);
+    assert.deepEqual([zodiacAtlas.width, zodiacAtlas.height], [2048, 2048]);
     assert.equal(zodiacAtlas.hasAlpha, true);
     const colorMeans = passengerStats.channels.slice(0, 3).map(({ mean }) => mean);
     assert.ok(Math.max(...colorMeans) - Math.min(...colorMeans) > 0.5);

@@ -15,6 +15,11 @@ import {
     createWoodRevealMaterial,
     setWoodReveal
 } from './trainDoorWoodMaterial';
+import {
+    LIMINAL_DOOR_DECAL_PATH,
+    createTrainDoorDecalMaterials,
+    setTrainDoorDecalReveal
+} from './trainDoorDecalMaterial';
 
 const WALL_X = 3.5;
 const FLOOR_Y = -1.75;
@@ -47,6 +52,7 @@ const LiminalSideDoorPortal = ({
     const { camera } = useThree();
     const { currentRoom, exitRequested } = useScene();
     const woodTexture = useTexture('/textures/corridor/floor_wood.webp');
+    const decalTexture = useTexture(LIMINAL_DOOR_DECAL_PATH);
     const leftPanelRef = useRef();
     const rightPanelRef = useRef();
     const isNearRef = useRef(false);
@@ -78,16 +84,22 @@ const LiminalSideDoorPortal = ({
             door,
             frame,
             marker,
-            all: [door, frame, marker]
+            all: [door, frame, marker],
+            reveal: [door]
         };
     }, [woodTexture]);
+    const decalMaterials = useMemo(
+        () => createTrainDoorDecalMaterials(decalTexture, sideDirection),
+        [decalTexture, sideDirection]
+    );
 
     useEffect(() => {
         return () => {
             woodMaterials.all.forEach((material) => material.dispose());
+            decalMaterials.all.forEach((material) => material.dispose());
             if (isHoveredRef.current) document.body.style.cursor = '';
         };
-    }, [woodMaterials]);
+    }, [decalMaterials, woodMaterials]);
 
     useEffect(() => {
         if (
@@ -148,13 +160,14 @@ const LiminalSideDoorPortal = ({
             8,
             delta
         );
-        setWoodReveal(woodMaterials.all, revealRef.current);
+        setWoodReveal(woodMaterials.reveal, revealRef.current);
+        setTrainDoorDecalReveal(decalMaterials.all, revealRef.current);
     });
 
     const handleDoorClick = (event) => {
         event.stopPropagation();
 
-        if (journeyPhase === TRAIN_JOURNEY_PHASES.RIDING && isNear) {
+        if (journeyPhase === TRAIN_JOURNEY_PHASES.RIDING) {
             onDestinationDoorRequest?.(destination.id);
             return;
         }
@@ -234,6 +247,14 @@ const LiminalSideDoorPortal = ({
                 <boxGeometry args={[0.12, 2.72, 1.26]} />
                 <primitive object={woodMaterials.door} attach="material" />
                 <Edges color={TRAIN_LINE_COLORS.ink} threshold={15} />
+                <mesh
+                    name="side-door-decal-left"
+                    position={[sideDirection * -0.061, 0, 0]}
+                    rotation={[0, sideDirection * -Math.PI / 2, 0]}
+                >
+                    <planeGeometry args={[1.24, 2.66]} />
+                    <primitive object={decalMaterials.left} attach="material" />
+                </mesh>
             </mesh>
             <mesh
                 ref={rightPanelRef}
@@ -245,6 +266,14 @@ const LiminalSideDoorPortal = ({
                 <boxGeometry args={[0.12, 2.72, 1.26]} />
                 <primitive object={woodMaterials.door} attach="material" />
                 <Edges color={TRAIN_LINE_COLORS.ink} threshold={15} />
+                <mesh
+                    name="side-door-decal-right"
+                    position={[sideDirection * -0.061, 0, 0]}
+                    rotation={[0, sideDirection * -Math.PI / 2, 0]}
+                >
+                    <planeGeometry args={[1.24, 2.66]} />
+                    <primitive object={decalMaterials.right} attach="material" />
+                </mesh>
             </mesh>
 
             <group

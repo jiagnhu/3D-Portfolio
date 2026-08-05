@@ -16,6 +16,7 @@ const loadManagedTexture = (url) => {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
+    texture.anisotropy = 8;
     return texture;
 };
 
