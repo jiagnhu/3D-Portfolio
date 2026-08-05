@@ -54,3 +54,9 @@ test('composes fixtures, traces, and exactly one optional theme', () => {
     assert.match(layerSource, /<CarriageThemeZone/);
     assert.match(layerSource, /getCarriageFurnishingConfig/);
 });
+
+test('adds passengers and one clickable wall-art layer without pointer handlers on the parent', () => {
+    assert.match(layerSource, /<CarriagePassengerLayer/);
+    assert.match(layerSource, /<CarriageWallArtLayer/);
+    assert.doesNotMatch(layerSource, /onClick|onPointerOver|onPointerEnter/);
+});

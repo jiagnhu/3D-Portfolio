@@ -2,10 +2,12 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { getCarriageFurnishingConfig } from '../../../config/carriageFurnishingConfig.js';
 import { getCarriagePassengerConfig } from '../../../config/carriagePassengerConfig.js';
+import { getCarriageArtworkConfig } from '../../../config/carriageArtworkConfig.js';
 import SharedCarriageFixtures from './SharedCarriageFixtures.jsx';
 import PassengerTraces from './PassengerTraces.jsx';
 import CarriageThemeZone from './CarriageThemeZone.jsx';
 import CarriagePassengerLayer from './CarriagePassengerLayer.jsx';
+import CarriageWallArtLayer from './CarriageWallArtLayer.jsx';
 
 const CarriageFurnishingLayer = ({ config, length, resources, lowDetail }) => {
     const leftStrapRef = useRef();
@@ -26,6 +28,11 @@ const CarriageFurnishingLayer = ({ config, length, resources, lowDetail }) => {
         reservedPlacements: furnishing.traces,
         standingClearancePlacements: reservedPlacements
     }), [config, furnishing.traces, length, lowDetail, reservedPlacements]);
+    const artwork = useMemo(() => getCarriageArtworkConfig(config, {
+        length,
+        lowDetail,
+        reservedPlacements
+    }), [config, length, lowDetail, reservedPlacements]);
 
     useFrame(({ clock }, delta) => {
         if (lowDetail) return;
@@ -62,6 +69,11 @@ const CarriageFurnishingLayer = ({ config, length, resources, lowDetail }) => {
                 theme={furnishing.theme}
                 resources={resources}
                 lowDetail={lowDetail}
+            />
+            <CarriageWallArtLayer
+                artworkConfig={artwork}
+                resources={resources}
+                segmentIndex={config.segmentIndex}
             />
             <CarriagePassengerLayer
                 passengerConfig={passengers}
