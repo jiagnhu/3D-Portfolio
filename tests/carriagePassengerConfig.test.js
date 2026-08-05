@@ -89,9 +89,10 @@ test('calibrates every paper-person variant with its source facing and seated hi
     });
 });
 
-test('faces seated sprites into the aisle and maps each calibrated hip onto its seat anchor', () => {
+test('faces seated sprites into the aisle and moves each calibrated hip inward on the cushion', () => {
     const verify = (side) => {
         const inward = side === 'left' ? 1 : -1;
+        const seatInwardOffset = 0.18;
         const character = {
             id: `calibrated-${side}`,
             age: 'adult',
@@ -118,11 +119,17 @@ test('faces seated sprites into the aisle and maps each calibrated hip onto its 
             sprite.position[1] + localHipY,
             sprite.position[2] - (localHipX * sinY)
         ];
+        const expectedHip = [
+            character.anchor.position[0] + (inward * seatInwardOffset),
+            character.anchor.position[1],
+            character.anchor.position[2]
+        ];
 
         assert.equal(Math.sign(sprite.scale[0]) * character.spriteProfile.sourceFacing, inward);
         worldHip.forEach((value, index) => {
-            assert.ok(Math.abs(value - character.anchor.position[index]) < 1e-9);
+            assert.ok(Math.abs(value - expectedHip[index]) < 1e-9);
         });
+        assert.ok(Math.abs(Math.abs(worldHip[0]) - 2.82) < 0.46);
     };
 
     verify('left');

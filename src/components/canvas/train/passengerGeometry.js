@@ -1,4 +1,5 @@
 const BUILD_SCALE = Object.freeze({ small: 0.9, medium: 1, broad: 1.08 });
+const SEATED_INWARD_OFFSET = 0.18;
 
 export const buildPassengerSprite = (character, { local = false } = {}) => {
     const [anchorX, anchorY, anchorZ] = character.anchor.position;
@@ -30,7 +31,7 @@ export const buildPassengerSprite = (character, { local = false } = {}) => {
         const rotatedHipY = (sinZ * localHipX) + (cosZ * localHipY);
         const rotatedHipZ = (-sinY * cosZ * localHipX) + (sinY * sinZ * localHipY);
         position = [
-            (local ? 0 : anchorX) - rotatedHipX,
+            (local ? 0 : anchorX) + (inward * SEATED_INWARD_OFFSET) - rotatedHipX,
             (local ? 0 : anchorY) - rotatedHipY,
             (local ? 0 : anchorZ) - rotatedHipZ
         ];
