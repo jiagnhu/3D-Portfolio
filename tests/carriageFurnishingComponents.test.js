@@ -21,15 +21,16 @@ test('renders repeated furnishings through non-raycast instanced batches', () =>
 });
 
 test('uses one frame callback for both strap roots and none for static traces', () => {
-    assert.equal((fixturesSource.match(/useFrame\(/g) ?? []).length, 1);
-    assert.match(fixturesSource, /leftStrapRef/);
-    assert.match(fixturesSource, /rightStrapRef/);
+    assert.equal((layerSource.match(/useFrame\(/g) ?? []).length, 1);
+    assert.equal((fixturesSource.match(/useFrame\(/g) ?? []).length, 0);
+    assert.match(layerSource, /leftStrapRef/);
+    assert.match(layerSource, /rightStrapRef/);
     assert.doesNotMatch(tracesSource, /useFrame\(/);
 });
 
 test('does not allocate Three.js objects inside the fixture frame callback', () => {
-    assert.notEqual(fixturesSource.indexOf('useFrame('), -1);
-    const frameBody = fixturesSource.slice(fixturesSource.indexOf('useFrame('));
+    assert.notEqual(layerSource.indexOf('useFrame('), -1);
+    const frameBody = layerSource.slice(layerSource.indexOf('useFrame('));
     assert.doesNotMatch(frameBody, /new THREE\./);
     assert.doesNotMatch(frameBody, /new Array|Array\.from/);
 });

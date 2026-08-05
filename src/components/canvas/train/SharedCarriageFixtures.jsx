@@ -1,5 +1,4 @@
-import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useMemo } from 'react';
 
 import FurnishingInstanceBatch from './FurnishingInstanceBatch';
 
@@ -83,9 +82,13 @@ const StrapRow = ({ rootRef, placement, resources, lowDetail }) => {
     );
 };
 
-const SharedCarriageFixtures = ({ placements, resources, lowDetail }) => {
-    const leftStrapRef = useRef();
-    const rightStrapRef = useRef();
+const SharedCarriageFixtures = ({
+    placements,
+    resources,
+    lowDetail,
+    leftStrapRef,
+    rightStrapRef
+}) => {
     const strapRows = placements.filter((item) => item.kind === 'strap-row');
     const primitives = useMemo(
         () => placements
@@ -95,22 +98,6 @@ const SharedCarriageFixtures = ({ placements, resources, lowDetail }) => {
         [placements]
     );
     const boxes = primitives.filter((item) => item.geometry === 'box');
-
-    useFrame(({ clock }, delta) => {
-        if (lowDetail) return;
-        const blend = Math.min(1, delta * 8);
-        const time = clock.getElapsedTime();
-        if (leftStrapRef.current) {
-            leftStrapRef.current.rotation.x += (
-                (Math.sin(time * 0.72) * 0.012) - leftStrapRef.current.rotation.x
-            ) * blend;
-        }
-        if (rightStrapRef.current) {
-            rightStrapRef.current.rotation.x += (
-                (Math.sin((time * 0.72) + 1.4) * 0.012) - rightStrapRef.current.rotation.x
-            ) * blend;
-        }
-    });
 
     return (
         <group name="shared-carriage-fixtures">
