@@ -5,7 +5,8 @@ import * as THREE from 'three';
 
 import {
     buildWallSections,
-    getCarriageNumberDisplayLayout
+    getCarriageNumberDisplayLayout,
+    getCarriageSeatingBayPositions
 } from '../../../utils/trainCarriageGeometry';
 import {
     createTrainMotionState,
@@ -298,13 +299,9 @@ const TrainCarriage = ({
         { length: Math.floor(length / 8) },
         (_, index) => (length / 2) - 4 - (index * 8)
     );
-    const seatingBays = Array.from(
-        { length: Math.floor(length / 9) },
-        (_, index) => (length / 2) - 7 - (index * 9)
-    ).filter((localZ) => {
-        if (!config.destination) return true;
-        const destinationLocalZ = config.destination.relativeZ + (length / 2) + 2;
-        return Math.abs(localZ - destinationLocalZ) > 3.8;
+    const seatingBays = getCarriageSeatingBayPositions({
+        length,
+        door: config.doors?.[0] ?? null
     });
 
     return (

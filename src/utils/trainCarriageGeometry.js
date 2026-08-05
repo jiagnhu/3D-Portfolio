@@ -82,6 +82,34 @@ export const getCarriageWindowPositions = ({ length, door }) => {
     return positions;
 };
 
+export const getCarriageSeatingBayPositions = ({ length, door = null }) => (
+    Array.from(
+        { length: Math.floor(length / 9) },
+        (_, index) => (length / 2) - 7 - (index * 9)
+    ).filter((localZ) => (
+        !door || Math.abs(localZ - getCarriageDoorLocalZ(door, length)) > 3.8
+    ))
+);
+
+export const getCarriageSeatAnchors = ({ length, door = null }) => Object.freeze(
+    getCarriageSeatingBayPositions({ length, door }).flatMap((bayZ, bayIndex) => (
+        [-1, 1].flatMap((sideDirection) => (
+            [-1.25, 0, 1.25].map((seatOffset, seatIndex) => Object.freeze({
+                id: `seat-${bayIndex}-${sideDirection < 0 ? 'left' : 'right'}-${seatIndex}`,
+                bayId: `bay-${bayIndex}-${sideDirection < 0 ? 'left' : 'right'}`,
+                seatIndex,
+                side: sideDirection < 0 ? 'left' : 'right',
+                category: 'seat',
+                surface: 'seat',
+                position: Object.freeze([sideDirection * 2.82, -1.12, bayZ + seatOffset]),
+                bounds: Object.freeze([0.44, 0.92, 0.46]),
+                rotation: Object.freeze([0, 0, 0]),
+                scale: Object.freeze([1, 1, 1])
+            }))
+        ))
+    ))
+);
+
 const overlaps = (centerA, halfA, centerB, halfB) => (
     Math.abs(centerA - centerB) < (halfA + halfB)
 );
