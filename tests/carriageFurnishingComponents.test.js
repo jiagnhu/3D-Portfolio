@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (file) => readFile(path.join(root, file), 'utf8');
+
+const batchSource = await read('src/components/canvas/train/FurnishingInstanceBatch.jsx').catch(() => '');
+const fixturesSource = await read('src/components/canvas/train/SharedCarriageFixtures.jsx').catch(() => '');
+const tracesSource = await read('src/components/canvas/train/PassengerTraces.jsx').catch(() => '');
+
+test('renders repeated furnishings through non-raycast instanced batches', () => {
+    assert.match(batchSource, /<instancedMesh/);
+    assert.match(batchSource, /raycast=\{DISABLED_RAYCAST\}/);
+    assert.match(batchSource, /setMatrixAt/);
+    assert.doesNotMatch(batchSource, /onClick|onPointerOver|onPointerEnter/);
+});
+
+test('uses one frame callback for both strap roots and none for static traces', () => {
+    assert.equal((fixturesSource.match(/useFrame\(/g) ?? []).length, 1);
+    assert.match(fixturesSource, /leftStrapRef/);
+    assert.match(fixturesSource, /rightStrapRef/);
+    assert.doesNotMatch(tracesSource, /useFrame\(/);
+});
+
+test('does not allocate Three.js objects inside the fixture frame callback', () => {
+    assert.notEqual(fixturesSource.indexOf('useFrame('), -1);
+    const frameBody = fixturesSource.slice(fixturesSource.indexOf('useFrame('));
+    assert.doesNotMatch(frameBody, /new THREE\./);
+    assert.doesNotMatch(frameBody, /new Array|Array\.from/);
+});
