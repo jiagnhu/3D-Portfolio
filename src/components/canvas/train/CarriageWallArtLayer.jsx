@@ -9,7 +9,11 @@ const fitArtwork = (aspectRatio) => {
 };
 
 const CarriageWallArtLayer = ({ artworkConfig, resources, segmentIndex }) => {
-    const { openOverlay } = useScene();
+    const {
+        openOverlay,
+        registerTrainArtworkItems,
+        unregisterTrainArtworkItems
+    } = useScene();
     const frames = useMemo(() => artworkConfig.items.map((item) => {
         const { width, height } = fitArtwork(item.aspectRatio);
         return {
@@ -33,6 +37,21 @@ const CarriageWallArtLayer = ({ artworkConfig, resources, segmentIndex }) => {
             scale: [width, height, 1]
         };
     }), [artworkConfig.items]);
+    const accessibleItems = useMemo(() => artworkConfig.items.map((item) => ({
+        id: `${segmentIndex}-${item.id}`,
+        label: item.title,
+        artwork: {
+            id: item.id,
+            originalPath: item.originalPath,
+            thumbnailPath: item.thumbnailPath,
+            accessibleName: item.title
+        }
+    })), [artworkConfig.items, segmentIndex]);
+
+    useEffect(() => {
+        registerTrainArtworkItems(segmentIndex, accessibleItems);
+        return () => unregisterTrainArtworkItems(segmentIndex);
+    }, [accessibleItems, registerTrainArtworkItems, segmentIndex, unregisterTrainArtworkItems]);
 
     useEffect(() => () => {
         document.body.style.cursor = '';

@@ -62,9 +62,11 @@ const Experience = ({
         enterRoom,
         exitRoom,
         isTeleporting,
-        currentRoom
+        currentRoom,
+        overlayContent
     } = useScene();
 
+    const isCarriageArtworkOpen = overlayContent?.layout === 'carriage-artwork';
     const sceneMode = getSceneMode(currentRoom);
     const { setSceneAudioMode } = useAudio();
     const { camera } = useThree();
@@ -123,10 +125,12 @@ const Experience = ({
         sceneMode,
         scrollEnabled: hasEntered
             && !isTeleporting
+            && !isCarriageArtworkOpen
             && isTrainSceneMode(sceneMode)
             && journeyPhase === TRAIN_JOURNEY_PHASES.RIDING,
         parallaxEnabled: hasEntered
             && !isTeleporting
+            && !isCarriageArtworkOpen
             && isTrainSceneMode(sceneMode)
             && journeyPhase === TRAIN_JOURNEY_PHASES.RIDING,
         onNavigationIntent: handleNavigationIntent,
@@ -146,7 +150,7 @@ const Experience = ({
         setOpenConnectionIds((current) => (
             current.includes(doorId) ? current : [...current, doorId]
         ));
-    }, []);
+    }, [setOpenConnectionIds]);
 
     const handleJourneyIntent = useCallback((direction) => (
         journeyIntentRef.current?.(direction) === true
@@ -170,7 +174,7 @@ const Experience = ({
     const handleRouteWarmupComplete = useCallback(() => {
         setRouteWarmupComplete(true);
         onSceneReady?.();
-    }, [onSceneReady]);
+    }, [onSceneReady, setRouteWarmupComplete]);
 
     // The approved station owns the camera only during the pre-entry sequence.
     // An opaque DOM curtain hides this coordinate reset before the existing

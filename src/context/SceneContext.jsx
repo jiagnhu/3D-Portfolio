@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useCallback, useMemo, useRef } from 'react';
 import { getInitialRoomFromUrl } from '../hooks/useDocumentMeta';
 
@@ -13,13 +14,14 @@ export const useScene = () => {
 
 export const SceneProvider = ({ children }) => {
     // Deep linking: check if URL points to a specific room on first load
-    const initialRoom = useRef(getInitialRoomFromUrl());
+    const [initialRoom] = useState(getInitialRoomFromUrl);
     const deeplinkHandled = useRef(false);
 
     const [currentRoom, setCurrentRoom] = useState(null); // null = corridor, 'about', 'portfolio', etc.
     const [hasEntered, setHasEntered] = useState(false);  // Has user clicked entrance doors?
     const [exitRequested, setExitRequested] = useState(false); // Signal to request exit from room
     const [overlayContent, setOverlayContent] = useState(null); // Content for overlay (Studio monitor etc)
+    const [trainArtworkGroups, setTrainArtworkGroups] = useState({});
 
     // Teleportation states
     const [teleportTarget, setTeleportTarget] = useState(null); // Room ID to teleport to
@@ -71,6 +73,22 @@ export const SceneProvider = ({ children }) => {
     const closeOverlay = useCallback(() => {
         setOverlayContent(null);
     }, []);
+
+    const registerTrainArtworkItems = useCallback((segmentIndex, items) => {
+        setTrainArtworkGroups((current) => ({ ...current, [segmentIndex]: items }));
+    }, []);
+
+    const unregisterTrainArtworkItems = useCallback((segmentIndex) => {
+        setTrainArtworkGroups((current) => {
+            const next = { ...current };
+            delete next[segmentIndex];
+            return next;
+        });
+    }, []);
+
+    const trainArtworkItems = useMemo(() => Object.entries(trainArtworkGroups)
+        .sort(([left], [right]) => Number(left) - Number(right))
+        .flatMap(([, items]) => items), [trainArtworkGroups]);
 
     // Teleportation functions
 
@@ -141,6 +159,7 @@ export const SceneProvider = ({ children }) => {
         hasEntered,
         exitRequested,
         overlayContent, // Exposed
+        trainArtworkItems,
         enterRoom,
         exitRoom,
         requestExit,
@@ -148,9 +167,11 @@ export const SceneProvider = ({ children }) => {
         markEntered,
         openOverlay,    // Exposed
         closeOverlay,   // Exposed
+        registerTrainArtworkItems,
+        unregisterTrainArtworkItems,
         isInRoom: currentRoom !== null,
         // Deep linking
-        initialRoom: initialRoom.current,
+        initialRoom,
         deeplinkHandled,
         // Teleportation
         teleportTarget,
@@ -170,6 +191,8 @@ export const SceneProvider = ({ children }) => {
         hasEntered,
         exitRequested,
         overlayContent,
+        trainArtworkItems,
+        initialRoom,
         enterRoom,
         exitRoom,
         requestExit,
@@ -177,6 +200,8 @@ export const SceneProvider = ({ children }) => {
         markEntered,
         openOverlay,
         closeOverlay,
+        registerTrainArtworkItems,
+        unregisterTrainArtworkItems,
         // Teleportation dependencies
         teleportTarget,
         isTeleporting,

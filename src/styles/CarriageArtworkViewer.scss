@@ -1,0 +1,54 @@
+.carriage-artwork-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: rgba(8, 8, 8, 0.82);
+    backdrop-filter: blur(5px);
+    pointer-events: auto;
+}
+
+.carriage-artwork-viewer__dialog {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(92vw, 1180px);
+    height: min(88vh, 860px);
+    padding: clamp(0.7rem, 2vw, 1.4rem);
+    background: #111;
+    border: 2px solid #eee;
+    box-shadow: 0 18px 70px rgba(0, 0, 0, 0.55);
+}
+
+.carriage-artwork-viewer__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.carriage-artwork-viewer__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid #111;
+    background: #eee;
+    color: #111;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.carriage-artwork-viewer__close:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .carriage-artwork-viewer { padding: 0.65rem; }
+    .carriage-artwork-viewer__dialog { width: 100%; height: 82vh; padding: 0.45rem; }
+}

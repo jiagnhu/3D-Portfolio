@@ -210,3 +210,13 @@ test('requires a nearby side-door click before beginning the destination transit
     assert.match(portalSource, /CLICK TO OPEN/);
     assert.match(portalSource, /onDestinationDoorRequest/);
 });
+
+test('gates scroll and parallax for artwork viewing without changing journey controller props', () => {
+    assert.match(experienceSource, /scrollEnabled:[\s\S]{0,180}!isCarriageArtworkOpen/);
+    assert.match(experienceSource, /parallaxEnabled:[\s\S]{0,180}!isCarriageArtworkOpen/);
+    const controllerMount = experienceSource.slice(
+        experienceSource.indexOf('<TrainJourneyController'),
+        experienceSource.indexOf('<InfiniteCorridorManager')
+    );
+    assert.doesNotMatch(controllerMount, /isCarriageArtworkOpen|overlayContent/);
+});

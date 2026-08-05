@@ -2,13 +2,13 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useScene } from '../../context/SceneContext';
 import gsap from 'gsap';
 import { TextPlugin } from 'gsap/TextPlugin';
+import CarriageArtworkViewer from './CarriageArtworkViewer';
 import '../../styles/GlobalOverlay.scss';
 
 gsap.registerPlugin(TextPlugin);
 
 const GlobalOverlay = () => {
     const { overlayContent, closeOverlay } = useScene();
-    const [isVisible, setIsVisible] = useState(false);
     const [animateOpen, setAnimateOpen] = useState(false);
 
     // Check if mobile based on window width
@@ -22,16 +22,13 @@ const GlobalOverlay = () => {
 
     useEffect(() => {
         if (overlayContent) {
-            setIsVisible(true);
             // Delay animation to allow DOM mount and initial 'closed' layout paint
             const delayAnim = setTimeout(() => {
                 setAnimateOpen(true);
             }, 50); // 50ms is safe for React render + browser paint
             return () => clearTimeout(delayAnim);
         } else {
-            setAnimateOpen(false);
-            // Wait for exit animation (should match transition duration ~0.6-1s)
-            const timer = setTimeout(() => setIsVisible(false), 800);
+            const timer = setTimeout(() => setAnimateOpen(false), 0);
             return () => clearTimeout(timer);
         }
     }, [overlayContent]);
@@ -39,10 +36,21 @@ const GlobalOverlay = () => {
     // Keep content visible during exit animation using a dedicated cache
     const [cachedContent, setCachedContent] = useState(null);
     useEffect(() => {
-        if (overlayContent) {
-            setCachedContent(overlayContent);
-        }
+        if (!overlayContent) return undefined;
+        const timer = setTimeout(() => setCachedContent(overlayContent), 0);
+        return () => clearTimeout(timer);
     }, [overlayContent]);
+
+    if (overlayContent?.layout === 'carriage-artwork') {
+        return (
+            <CarriageArtworkViewer
+                key={overlayContent.artwork.id}
+                artwork={overlayContent.artwork}
+                onClose={closeOverlay}
+            />
+        );
+    }
+    if (!overlayContent && cachedContent?.layout === 'carriage-artwork') return null;
 
     // Wyłączamy "return null", żeby ciężkie filtry rozmycia i SVG były osadzone w DOM 
     // i nie powodowały zacięć podczas pierwszego wywołania.
@@ -69,8 +77,6 @@ const GlobalOverlay = () => {
 };
 
 const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
-    if (!content) return null;
-
     const label = content.platformConfig?.label || 'Content';
 
     // GSAP TextPlugin typing effect for description
