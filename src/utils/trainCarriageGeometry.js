@@ -61,3 +61,68 @@ export const buildWallSections = (side, doors, length) => {
 
     return sections;
 };
+
+export const TRAIN_CARRIAGE_WINDOW_LENGTH = 4.7;
+export const TRAIN_CARRIAGE_WINDOW_HEIGHT = 0.92;
+
+export const getCarriageDoorLocalZ = (door, length) => (
+    door
+        ? door.relativeZ + (length / 2) + TRAIN_DOOR_CENTER_OFFSET
+        : Number.POSITIVE_INFINITY
+);
+
+export const getCarriageWindowPositions = ({ length, door }) => {
+    const positions = [];
+    const doorLocalZ = getCarriageDoorLocalZ(door, length);
+
+    for (let localZ = (length / 2) - 7; localZ > (-length / 2) + 5; localZ -= 9) {
+        if (Math.abs(localZ - doorLocalZ) > 3.5) positions.push(localZ);
+    }
+
+    return positions;
+};
+
+const overlaps = (centerA, halfA, centerB, halfB) => (
+    Math.abs(centerA - centerB) < (halfA + halfB)
+);
+
+const sideFromX = (x) => (x < 0 ? 'left' : x > 0 ? 'right' : 'center');
+
+export const isFurnishingPlacementClear = (placement, {
+    length,
+    door = null,
+    displayRanges = []
+}) => {
+    const [x, y, z] = placement.position;
+    const [halfX, halfY, halfZ] = placement.bounds;
+    const side = placement.side ?? sideFromX(x);
+    const innerX = Math.max(0, Math.abs(x) - halfX);
+
+    if ((Math.abs(z) + halfZ) > ((length / 2) - 2.5)) return false;
+    if (placement.category === 'floor' && innerX < 2.25) return false;
+    if ((y - halfY) < 0.6 && innerX < 1.65) return false;
+
+    if (door && side === door.side) {
+        const doorLocalZ = getCarriageDoorLocalZ(door, length);
+        if (overlaps(z, halfZ, doorLocalZ, 2.1)) return false;
+    }
+
+    if (placement.surface === 'wall') {
+        const collidesWithWindow = getCarriageWindowPositions({ length, door })
+            .some((windowZ) => overlaps(
+                z,
+                halfZ,
+                windowZ,
+                TRAIN_CARRIAGE_WINDOW_LENGTH / 2
+            ));
+        if (collidesWithWindow) return false;
+
+        const collidesWithDisplay = displayRanges.some((display) => (
+            display.side === side
+            && overlaps(z, halfZ, display.centerZ, display.halfZ)
+        ));
+        if (collidesWithDisplay) return false;
+    }
+
+    return true;
+};

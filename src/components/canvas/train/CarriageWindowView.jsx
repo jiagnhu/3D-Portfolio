@@ -12,29 +12,19 @@ import {
     createTrainWindowMaterial
 } from './trainWindowMaterial.js';
 import { TRAIN_LINE_COLORS } from './trainLineStyle.js';
+import {
+    TRAIN_CARRIAGE_WINDOW_HEIGHT,
+    TRAIN_CARRIAGE_WINDOW_LENGTH,
+    getCarriageWindowPositions
+} from '../../../utils/trainCarriageGeometry.js';
 
 const CARRIAGE_WIDTH = 7;
-const WINDOW_HEIGHT = 0.92;
-const WINDOW_LENGTH = 4.7;
 const WINDOW_FRAME_BARS = Object.freeze([
     { id: 'top', position: [0, 0.51, -0.02], scale: [4.96, 0.14, 0.08] },
     { id: 'bottom', position: [0, -0.51, -0.02], scale: [4.96, 0.14, 0.08] },
     { id: 'left', position: [-2.41, 0, -0.02], scale: [0.14, 0.92, 0.08] },
     { id: 'right', position: [2.41, 0, -0.02], scale: [0.14, 0.92, 0.08] }
 ]);
-
-const getCarriageWindowPositions = ({ length, door }) => {
-    const positions = [];
-    const doorLocalZ = door
-        ? door.relativeZ + (length / 2) + 2
-        : Number.POSITIVE_INFINITY;
-
-    for (let localZ = (length / 2) - 7; localZ > (-length / 2) + 5; localZ -= 9) {
-        if (Math.abs(localZ - doorLocalZ) > 3.5) positions.push(localZ);
-    }
-
-    return positions;
-};
 
 const CarriageWindowView = ({
     length,
@@ -52,8 +42,8 @@ const CarriageWindowView = ({
         [door, length]
     );
     const geometry = useMemo(() => new THREE.PlaneGeometry(
-        WINDOW_LENGTH,
-        WINDOW_HEIGHT
+        TRAIN_CARRIAGE_WINDOW_LENGTH,
+        TRAIN_CARRIAGE_WINDOW_HEIGHT
     ), []);
     const frameGeometry = useMemo(
         () => new THREE.BoxGeometry(1, 1, 1),
