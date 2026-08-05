@@ -10,6 +10,7 @@ const read = (file) => readFile(path.join(root, file), 'utf8');
 const batchSource = await read('src/components/canvas/train/FurnishingInstanceBatch.jsx').catch(() => '');
 const fixturesSource = await read('src/components/canvas/train/SharedCarriageFixtures.jsx').catch(() => '');
 const tracesSource = await read('src/components/canvas/train/PassengerTraces.jsx').catch(() => '');
+const themeSource = await read('src/components/canvas/train/CarriageThemeZone.jsx').catch(() => '');
 
 test('renders repeated furnishings through non-raycast instanced batches', () => {
     assert.match(batchSource, /<instancedMesh/);
@@ -30,4 +31,17 @@ test('does not allocate Three.js objects inside the fixture frame callback', () 
     const frameBody = fixturesSource.slice(fixturesSource.indexOf('useFrame('));
     assert.doesNotMatch(frameBody, /new THREE\./);
     assert.doesNotMatch(frameBody, /new Array|Array\.from/);
+});
+
+test('renders the centrally configured non-interactive signature bay', () => {
+    assert.match(themeSource, /theme\.placement\.position/);
+    assert.match(themeSource, /theme\.parts/);
+    assert.match(themeSource, /theme\.label/);
+    assert.match(themeSource, /theme\.detail/);
+    assert.match(themeSource, /CabinSketch-Bold\.ttf/);
+    assert.doesNotMatch(themeSource, /onClick|onPointerOver|onPointerEnter|useFrame/);
+});
+
+test('LOW detail renders only the primary silhouette and label', () => {
+    assert.match(themeSource, /lowDetail \? parts\.slice\(0, 1\) : parts/);
 });
