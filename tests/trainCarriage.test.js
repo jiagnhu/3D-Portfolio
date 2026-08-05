@@ -35,6 +35,14 @@ const furnishingLayerSource = await readFile(
     path.join(projectRoot, 'src/components/canvas/train/CarriageFurnishingLayer.jsx'),
     'utf8'
 ).catch(() => '');
+const passengerLayerSource = await readFile(
+    path.join(projectRoot, 'src/components/canvas/train/CarriagePassengerLayer.jsx'),
+    'utf8'
+);
+const wallArtLayerSource = await readFile(
+    path.join(projectRoot, 'src/components/canvas/train/CarriageWallArtLayer.jsx'),
+    'utf8'
+);
 const corridorSegmentSource = await readFile(
     path.join(projectRoot, 'src/components/canvas/corridor/CorridorSegment.jsx'),
     'utf8'
@@ -319,4 +327,21 @@ test('does not introduce furnishing camera, input, light, or pointer ownership',
     assert.doesNotMatch(furnishingLayerSource, /pointLight|spotLight|directionalLight/);
     assert.doesNotMatch(furnishingLayerSource, /onClick|onPointer/);
     assert.match(sources, /CarriageFurnishingLayer/);
+});
+
+test('composes artwork and zodiac passengers inside the existing moving furnishing layer', () => {
+    const rigStart = carriageSource.indexOf('<CarriageMotionRig');
+    const rigEnd = carriageSource.indexOf('</CarriageMotionRig>');
+    const furnishingStart = carriageSource.indexOf('<CarriageFurnishingLayer');
+    assert.ok(rigStart >= 0 && furnishingStart > rigStart && furnishingStart < rigEnd);
+    assert.match(furnishingLayerSource, /<CarriagePassengerLayer/);
+    assert.match(furnishingLayerSource, /<CarriageWallArtLayer/);
+});
+
+test('keeps passengers decorative and limits new pointer ownership to wall art', () => {
+    assert.doesNotMatch(passengerLayerSource, /onClick|onPointerOver|onPointerEnter/);
+    assert.match(wallArtLayerSource, /interactive/);
+    assert.match(wallArtLayerSource, /layout:\s*'carriage-artwork'/);
+    assert.doesNotMatch(passengerLayerSource, /useThree|camera|addEventListener/);
+    assert.doesNotMatch(wallArtLayerSource, /useThree|camera|TrainJourneyController/);
 });
