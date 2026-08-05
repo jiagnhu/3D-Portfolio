@@ -31,6 +31,14 @@ const corridorManagerSource = await readFile(
     path.join(projectRoot, 'src/components/canvas/corridor/InfiniteCorridorManager.jsx'),
     'utf8'
 );
+const furnishingLayerSource = await readFile(
+    path.join(projectRoot, 'src/components/canvas/train/CarriageFurnishingLayer.jsx'),
+    'utf8'
+).catch(() => '');
+const corridorSegmentSource = await readFile(
+    path.join(projectRoot, 'src/components/canvas/corridor/CorridorSegment.jsx'),
+    'utf8'
+);
 const server = await createServer({
     root: projectRoot,
     configFile: false,
@@ -288,4 +296,27 @@ test('shares window resources and disposes them on unmount', () => {
         carriageWindowSource,
         /new THREE\.[A-Za-z]+\([^)]*\)[\s\S]{0,120}useFrame/
     );
+});
+
+test('owns shared furnishing resources at the corridor-manager lifecycle', () => {
+    assert.match(corridorManagerSource, /createCarriageFurnishingResources/);
+    assert.match(corridorManagerSource, /disposeCarriageFurnishingResources\(furnishingResources\)/);
+    assert.match(corridorManagerSource, /furnishingResources=\{furnishingResources\}/);
+});
+
+test('mounts one furnishing layer inside the existing carriage motion rig', () => {
+    const rigStart = carriageSource.indexOf('<CarriageMotionRig');
+    const rigEnd = carriageSource.indexOf('</CarriageMotionRig>');
+    const layerStart = carriageSource.indexOf('<CarriageFurnishingLayer');
+    assert.ok(rigStart >= 0 && layerStart > rigStart && layerStart < rigEnd);
+    assert.match(corridorSegmentSource, /furnishingResources=\{furnishingResources\}/);
+    assert.match(furnishingLayerSource, /getCarriageFurnishingConfig/);
+});
+
+test('does not introduce furnishing camera, input, light, or pointer ownership', () => {
+    const sources = [carriageSource, furnishingLayerSource].join('\n');
+    assert.doesNotMatch(furnishingLayerSource, /useThree|camera|addEventListener/);
+    assert.doesNotMatch(furnishingLayerSource, /pointLight|spotLight|directionalLight/);
+    assert.doesNotMatch(furnishingLayerSource, /onClick|onPointer/);
+    assert.match(sources, /CarriageFurnishingLayer/);
 });

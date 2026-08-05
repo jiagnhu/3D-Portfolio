@@ -47,6 +47,7 @@ const CorridorSegment = ({
     onDestinationDoorRequest,
     onConnectionDoorOpen,
     floorMaterials,
+    furnishingResources,
     lowDetail = false
 }) => {
 
@@ -139,6 +140,7 @@ const CorridorSegment = ({
                     onDestinationDoorRequest={onDestinationDoorRequest}
                     onConnectionDoorOpen={onConnectionDoorOpen}
                     floorMaterials={floorMaterials}
+                    furnishingResources={furnishingResources}
                     lowDetail={lowDetail}
                 />
             ) : (

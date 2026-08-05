@@ -14,6 +14,7 @@ import {
 import LiminalSideDoorPortal from './LiminalSideDoorPortal';
 import CarriageWindowView from './CarriageWindowView';
 import LineArtCarriageFloor from './LineArtCarriageFloor';
+import CarriageFurnishingLayer from './CarriageFurnishingLayer';
 import { TRAIN_CARRIAGE_FLOOR_Y } from './trainInteriorStyle';
 import { TRAIN_LINE_COLORS } from './trainLineStyle';
 import {
@@ -281,6 +282,7 @@ const TrainCarriage = ({
     onDestinationDoorRequest,
     onConnectionDoorOpen,
     floorMaterials,
+    furnishingResources,
     lowDetail = false
 }) => {
     const centerZ = zStart - (length / 2);
@@ -317,6 +319,13 @@ const TrainCarriage = ({
                     centerZ={0}
                     length={length}
                     floorCenterY={TRAIN_CARRIAGE_FLOOR_Y}
+                    lowDetail={lowDetail}
+                />
+
+                <CarriageFurnishingLayer
+                    config={config}
+                    length={length}
+                    resources={furnishingResources}
                     lowDetail={lowDetail}
                 />
 

@@ -10,6 +10,10 @@ import {
     createLineArtFloorMaterials,
     disposeLineArtMaterials
 } from '../entrance/lineArtMaterials';
+import {
+    createCarriageFurnishingResources,
+    disposeCarriageFurnishingResources
+} from '../train/carriageFurnishingResources.js';
 import { TRAIN_ROUTE_ENABLED } from '../../../config/trainConfig';
 
 /**
@@ -71,6 +75,9 @@ const InfiniteCorridorManager = ({
     const floorMaterials = useMemo(() => (
         TRAIN_ROUTE_ENABLED ? createLineArtFloorMaterials() : null
     ), []);
+    const furnishingResources = useMemo(() => (
+        TRAIN_ROUTE_ENABLED ? createCarriageFurnishingResources() : null
+    ), []);
     // Pre-mount segments 0 and 1 so shaders compile during preloader.
     // Segment -1 is NOT pre-mounted to avoid visual collision with entrance doors.
     // It mounts dynamically when camera reaches entrance (behind camera = invisible stutter).
@@ -80,6 +87,12 @@ const InfiniteCorridorManager = ({
     useEffect(() => () => {
         if (floorMaterials) disposeLineArtMaterials(floorMaterials);
     }, [floorMaterials]);
+
+    useEffect(() => () => {
+        if (furnishingResources) {
+            disposeCarriageFurnishingResources(furnishingResources);
+        }
+    }, [furnishingResources]);
 
     // Update active segments based on camera position
     useFrame(() => {
@@ -109,6 +122,7 @@ const InfiniteCorridorManager = ({
                         onDestinationDoorRequest={onDestinationDoorRequest}
                         onConnectionDoorOpen={onConnectionDoorOpen}
                         floorMaterials={floorMaterials}
+                        furnishingResources={furnishingResources}
                         lowDetail={lowDetail}
                     />
                 </SegmentVisibilityWrapper>

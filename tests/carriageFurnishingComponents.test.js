@@ -11,6 +11,7 @@ const batchSource = await read('src/components/canvas/train/FurnishingInstanceBa
 const fixturesSource = await read('src/components/canvas/train/SharedCarriageFixtures.jsx').catch(() => '');
 const tracesSource = await read('src/components/canvas/train/PassengerTraces.jsx').catch(() => '');
 const themeSource = await read('src/components/canvas/train/CarriageThemeZone.jsx').catch(() => '');
+const layerSource = await read('src/components/canvas/train/CarriageFurnishingLayer.jsx').catch(() => '');
 
 test('renders repeated furnishings through non-raycast instanced batches', () => {
     assert.match(batchSource, /<instancedMesh/);
@@ -44,4 +45,11 @@ test('renders the centrally configured non-interactive signature bay', () => {
 
 test('LOW detail renders only the primary silhouette and label', () => {
     assert.match(themeSource, /lowDetail \? parts\.slice\(0, 1\) : parts/);
+});
+
+test('composes fixtures, traces, and exactly one optional theme', () => {
+    assert.match(layerSource, /<SharedCarriageFixtures/);
+    assert.match(layerSource, /<PassengerTraces/);
+    assert.match(layerSource, /<CarriageThemeZone/);
+    assert.match(layerSource, /getCarriageFurnishingConfig/);
 });
