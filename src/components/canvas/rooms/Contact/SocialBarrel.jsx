@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTexture, Text } from '@react-three/drei';
 import * as THREE from 'three';
@@ -62,7 +62,8 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
         }
     });
 
-    const handlePointerOver = () => {
+    const handlePointerOver = (event) => {
+        event.stopPropagation();
         if (isTouch) return;
         document.body.style.cursor = 'pointer';
         setHovered(true);
@@ -80,7 +81,8 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
         if (paintedRef.current) paintedRef.current.visible = true;
     };
 
-    const handlePointerOut = () => {
+    const handlePointerOut = (event) => {
+        event.stopPropagation();
         if (isTouch) return;
         document.body.style.cursor = 'auto';
         setHovered(false);

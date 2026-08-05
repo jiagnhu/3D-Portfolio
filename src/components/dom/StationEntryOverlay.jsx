@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { STATION_ENTRY_PHASES } from '../../config/stationEntryConfig';
+import { PORTFOLIO_PROFILE } from '../../config/portfolioContent';
 import {
     clampLineArtProgress,
     getLineArtPhaseIndex,
@@ -128,7 +129,7 @@ const StationEntryOverlay = ({
 
             <header className="station-entry-overlay__header">
                 <div className="station-entry-overlay__brand">
-                    <strong>W-07</strong>
+                    <strong>{PORTFOLIO_PROFILE.brand}</strong>
                     <span>PORTFOLIO</span>
                 </div>
                 <div className="station-entry-overlay__study">
@@ -143,13 +144,13 @@ const StationEntryOverlay = ({
                 <p className="station-entry-overlay__subhead">INTERACTIVE 3D PORTFOLIO</p>
                 <div className="station-entry-overlay__rule" />
                 <p className="station-entry-overlay__role">
-                    CREATIVE DEVELOPMENT<br />
-                    3D WEB / PRODUCT / SYSTEMS
+                    SENIOR FULL-STACK PRODUCT ENGINEER<br />
+                    EDTECH / SAAS / AI WORKFLOWS
                 </p>
                 <p className="station-entry-overlay__body">
-                    一座仍在运行的地下终点站。<br />
-                    沿站台前行，登上列车，<br />
-                    在每节车厢中阅读作品档案。
+                    {PORTFOLIO_PROFILE.name} · {PORTFOLIO_PROFILE.location}<br />
+                    近 10 年软件开发经验，<br />
+                    将复杂产品构想交付为可运营系统。
                 </p>
             </aside>
 
@@ -183,7 +184,7 @@ const StationEntryOverlay = ({
             </nav>
 
             <footer className="station-entry-overlay__footer">
-                <span>© 2026 · ORIGINAL CONCEPT</span>
+                <span>© 2026 · {PORTFOLIO_PROFILE.name.toUpperCase()}</span>
                 <span className="station-entry-overlay__phase">
                     <b>{phaseLabel[0]}</b> / {phaseLabel[1]}
                 </span>

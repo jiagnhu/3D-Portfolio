@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" role="img" aria-labelledby="title description">
+  <title id="title">High School Basketball Team First Prize</title>
+  <desc id="description">Personal achievement record from a high school team basketball competition. Original event name and date are not recorded.</desc>
+  <rect width="800" height="1120" fill="#f5f3ec"/>
+  <path d="M38 42h724v1036H38z" fill="none" stroke="#191919" stroke-width="6"/>
+  <path d="M58 64h684v992H58z" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="10 7"/>
+  <g fill="none" stroke="#191919" stroke-linecap="round">
+    <circle cx="400" cy="365" r="142" stroke-width="8"/>
+    <path d="M258 365h284M400 223c-55 65-55 219 0 284M400 223c55 65 55 219 0 284" stroke-width="6"/>
+    <path d="M279 289c70 45 172 45 242 0M279 441c70-45 172-45 242 0" stroke-width="5"/>
+    <path d="M224 535l55-34M576 535l-55-34M261 570h278" stroke-width="3" opacity=".45" stroke-dasharray="12 9"/>
+  </g>
+  <g fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="400" y="118" font-size="25" letter-spacing="7">PERSONAL ACHIEVEMENT RECORD</text>
+    <text x="400" y="654" font-size="43" font-weight="700">BASKETBALL TEAM</text>
+    <text x="400" y="712" font-size="43" font-weight="700">FIRST PRIZE</text>
+    <text x="400" y="809" font-size="24" letter-spacing="4">PERIOD · HIGH SCHOOL</text>
+    <text x="400" y="864" font-size="20" fill="#555">TEAMWORK · COMMUNICATION · ROLE AWARENESS</text>
+    <text x="400" y="907" font-size="20" fill="#555">PERSISTENCE UNDER COMPETITIVE PRESSURE</text>
+    <text x="400" y="1011" font-size="18" fill="#777">EVENT NAME / YEAR · NOT RECORDED</text>
+  </g>
+</svg>

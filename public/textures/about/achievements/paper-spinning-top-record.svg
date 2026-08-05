@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" role="img" aria-labelledby="title description">
+  <title id="title">Paper Spinning Top Invention and Creativity Award</title>
+  <desc id="description">Personal achievement record from high school. Original event name and date are not recorded.</desc>
+  <rect width="800" height="1120" fill="#f5f3ec"/>
+  <path d="M38 42h724v1036H38z" fill="none" stroke="#191919" stroke-width="6"/>
+  <path d="M58 64h684v992H58z" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="10 7"/>
+  <g fill="none" stroke="#191919" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 220v138" stroke-width="10"/>
+    <path d="M288 376l112-66 112 66-112 72z" stroke-width="8"/>
+    <path d="M400 448v78" stroke-width="8"/>
+    <path d="M315 397c42 24 128 24 170 0" stroke-width="4" stroke-dasharray="12 9"/>
+    <path d="M247 484c91 50 215 50 306 0M277 526c72 35 174 35 246 0" stroke-width="3" opacity=".45"/>
+  </g>
+  <g fill="#191919" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="400" y="118" font-size="25" letter-spacing="7">PERSONAL ACHIEVEMENT RECORD</text>
+    <text x="400" y="625" font-size="39" font-weight="700">PAPER SPINNING TOP</text>
+    <text x="400" y="678" font-size="39" font-weight="700">INVENTION &amp; CREATIVITY</text>
+    <text x="400" y="731" font-size="39" font-weight="700">AWARD</text>
+    <text x="400" y="818" font-size="24" letter-spacing="4">PERIOD · HIGH SCHOOL</text>
+    <text x="400" y="873" font-size="20" fill="#555">HANDS-ON EXPERIMENTATION · STRUCTURAL THINKING</text>
+    <text x="400" y="916" font-size="20" fill="#555">ITERATIVE PROBLEM-SOLVING</text>
+    <text x="400" y="1011" font-size="18" fill="#777">EVENT NAME / YEAR · NOT RECORDED</text>
+  </g>
+</svg>

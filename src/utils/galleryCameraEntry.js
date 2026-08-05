@@ -1,4 +1,4 @@
-// Camera values reconstructed from the original ITom DoorSection entry.
+// Camera values reconstructed from the original Gallery DoorSection entry.
 // Keep this module framework-free so the train adapter and regression tests
 // consume one source of truth without duplicating the legacy camera math.
 export const ORIGINAL_GALLERY_CAMERA = Object.freeze({

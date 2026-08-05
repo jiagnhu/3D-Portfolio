@@ -21,7 +21,7 @@ import {
  * CorridorSegment Component
  * 
  * A single repeatable chunk of the infinite corridor.
- * Each segment contains: walls, avatar, ITOM text, doors, decorations.
+ * Each segment contains walls, portfolio text, doors, and decorations.
  * 
  * Segment length comes from trainConfig so carriage rhythm stays consistent.
  * Positioned based on segmentIndex * segmentLength

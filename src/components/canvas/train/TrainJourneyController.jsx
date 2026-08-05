@@ -17,6 +17,7 @@ import {
     applyOriginalGalleryProjection,
     getTrainGalleryEntryPose
 } from '../../../utils/galleryCameraEntry';
+import { getDestinationEntryLookZ } from '../../../utils/trainDestinationCamera';
 
 const CAMERA_HEIGHT = 0.2;
 const DESTINATION_CAMERA_X = 8.1;
@@ -139,6 +140,10 @@ const TrainJourneyController = ({
 
         const doorWorldZ = getTrainDestinationWorldZ(destination);
         const sideDirection = getTrainSideDirection(destination);
+        const destinationLookZ = getDestinationEntryLookZ({
+            roomId: destination.roomId,
+            doorWorldZ
+        });
 
         if (destination.roomId === 'gallery') {
             const galleryEntryPose = getTrainGalleryEntryPose({
@@ -205,7 +210,7 @@ const TrainJourneyController = ({
                 startLook,
                 new THREE.Vector3(sideDirection * 10, 0.05, doorWorldZ),
                 new THREE.Vector3(sideDirection * 12, 0.05, doorWorldZ),
-                new THREE.Vector3(sideDirection * 14, 0.05, doorWorldZ - 1.2)
+                new THREE.Vector3(sideDirection * 14, 0.05, destinationLookZ)
             ],
             duration: 2.5,
             ease: 'sine.inOut',

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { TRAIN_INTERIOR_STYLE } from '../train/trainInteriorStyle';
+import { PORTFOLIO_PROFILE } from '../../../config/portfolioContent';
 
 // Shared by the formal station entry and the isolated visual reference page.
 
@@ -218,8 +219,8 @@ export const createLineArtMaterials = () => {
             invert: true
         }),
         trainLabelTexture: createLabelTexture({
-            title: 'W-07',
-            subtitle: 'TERMINAL EXPRESS',
+            title: PORTFOLIO_PROFILE.brand,
+            subtitle: PORTFOLIO_PROFILE.trainServiceName,
             footer: 'CAR 01'
         }),
         clockTexture: createClockTexture(),

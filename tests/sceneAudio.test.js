@@ -196,3 +196,21 @@ test('connects Experience scene mode to the shared audio provider', async () => 
     assert.match(providerSource, /trainAmbienceControllerRef\s*=\s*useRef/);
     assert.match(providerSource, /setSceneAudioMode/);
 });
+
+test('stops the legacy landing-page music after boarding so room ambience is not mixed with the wrong track', async () => {
+    const experienceSource = await readFile(
+        new URL('../src/components/canvas/Experience.jsx', import.meta.url),
+        'utf8'
+    );
+    const studioSource = await readFile(
+        new URL('../src/components/canvas/rooms/Studio/StudioRoom.jsx', import.meta.url),
+        'utf8'
+    );
+
+    assert.match(experienceSource, /pauseBackgroundMusic/);
+    assert.match(
+        experienceSource,
+        /if \(hasEntered\) \{\s*pauseBackgroundMusic\(\);\s*\}/
+    );
+    assert.match(studioSource, /url="\/sounds\/szummonitorow\.mp3"/);
+});

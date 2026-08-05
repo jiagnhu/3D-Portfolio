@@ -9,6 +9,7 @@ import { useScene } from '../../../../context/SceneContext';
 import GalleryClouds from '../Gallery/GalleryClouds';
 import { useAchievements } from '../../../../context/AchievementsContext';
 import { useAudio } from '../../../../context/AudioManager';
+import { PORTFOLIO_CONTACT } from '../../../../config/portfolioContent';
 
 // ============================================
 // ============================================
@@ -19,6 +20,24 @@ import { useTexture } from '@react-three/drei';
 import { usePaintMaterial } from '../Gallery/usePaintMaterial';
 
 const WAVE_LAYERS = 4;
+
+const CONTACT_LINK_POSITIONS = Object.freeze([
+    Object.freeze({
+        desktop: [-2.45, 0.2, -8],
+        mobile: [-1.65, 0.2, -8],
+        rotation: [0, 0, -0.04]
+    }),
+    Object.freeze({
+        desktop: [0, 0.3, -8.5],
+        mobile: [0, 0.3, -8.35],
+        rotation: [0, 0, 0]
+    }),
+    Object.freeze({
+        desktop: [2.45, 0.2, -8],
+        mobile: [1.65, 0.2, -8],
+        rotation: [0, 0, 0.04]
+    })
+]);
 
 // ============================================
 // ⚙️ AUDIO SETTINGS - TWEAK HERE
@@ -248,8 +267,8 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     }, [hasSignaledReady.current, showRoom, camera]);
 
     const handleMailSelect = () => {
-        // Awaryjne przekierowanie mailto:
-        window.location.href = 'mailto:tomszma12@gmail.com';
+        if (!PORTFOLIO_CONTACT.emailComposeUrl) return;
+        window.open(PORTFOLIO_CONTACT.emailComposeUrl, '_blank', 'noopener,noreferrer');
 
         /* 
         setShowSelection(false);
@@ -397,57 +416,35 @@ const ContactRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                 ))}
             </group>
 
-            {/* 🛢️ SOCIAL BARRELS (Floating in water) */}
-            {/* LINKEDIN */}
-            <SocialBarrel
-                position={isMobile ? [-1.2, 0.5, -10] : [-3, 0.5, -10]}
-                rotation={[0, 0.2, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="LINKEDIN"
-                onClick={() => window.open('https://www.linkedin.com/in/tomasz-szmajda-259337305/', '_blank')}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
-            {/* GITHUB */}
-            <SocialBarrel
-                position={isMobile ? [-1.5, -0.3, -7] : [-5, -0.3, -8]}
-                rotation={[0, 0.3, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="GITHUB"
-                onClick={() => window.open('https://github.com/ITomPoland', '_blank')}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
-            {/* FACEBOOK */}
-            <SocialBarrel
-                position={isMobile ? [1.2, 0.5, -10] : [3, 0.5, -10]}
-                rotation={[0, -0.2, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="FACEBOOK"
-                onClick={() => window.open('https://www.facebook.com/people/ITom/61586563487664/', '_blank')}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
-            {/* INSTAGRAM */}
-            <SocialBarrel
-                position={isMobile ? [1.5, -0.3, -7] : [5, -0.3, -8]}
-                rotation={[0, -0.3, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="INSTAGRAM"
-                onClick={() => window.open('https://www.instagram.com/itom.dev/', '_blank')}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
-            {/* MAIL (Triggers animation) */}
-            <SocialBarrel
-                position={isMobile ? [0, -0.7, -6] : [0, -0.7, -7]}
-                rotation={[0, 0, 0]}
-                texturePath="/textures/contact/beczka.webp"
-                label="MESSAGE"
-                onClick={handleMailSelect}
-                paintOnBeforeCompile={onBeforeCompile}
-                paintUniforms={uniformsData}
-            />
+            {/* Only verified public contact channels become interactive. */}
+            {PORTFOLIO_CONTACT.links.map((link, index) => {
+                const layout = CONTACT_LINK_POSITIONS[index] ?? CONTACT_LINK_POSITIONS[0];
+                return (
+                    <SocialBarrel
+                        key={link.id}
+                        position={isMobile ? layout.mobile : layout.desktop}
+                        rotation={layout.rotation}
+                        texturePath="/textures/contact/beczka.webp"
+                        label={link.label}
+                        onClick={() => window.open(link.url, '_blank', 'noopener,noreferrer')}
+                        scale={isMobile ? [1.5, 1.63] : [1.9, 2.06]}
+                        paintOnBeforeCompile={onBeforeCompile}
+                        paintUniforms={uniformsData}
+                    />
+                );
+            })}
+
+            {PORTFOLIO_CONTACT.email && (
+                <SocialBarrel
+                    position={isMobile ? [0, -0.7, -6] : [0, -0.7, -7]}
+                    rotation={[0, 0, 0]}
+                    texturePath="/textures/contact/beczka.webp"
+                    label="EMAIL"
+                    onClick={handleMailSelect}
+                    paintOnBeforeCompile={onBeforeCompile}
+                    paintUniforms={uniformsData}
+                />
+            )}
 
 
             {/* 🏖️ DOCK / MOLO */}

@@ -30,11 +30,12 @@ import {
 } from '../../utils/trainConnectionDoors';
 import { getSceneMode, isTrainSceneMode } from '../../utils/sceneMode';
 import { getJourneySceneAudioMode } from '../../utils/sceneAudio';
+import { pauseBackgroundMusic } from '../../utils/audioManager';
 
 // Positioning:
 // - Segment -1's SegmentDoors are at Z=15
 // - Entrance doors at Z=22 (in front of segment doors)
-// - ITOM/Avatar at Z≈5.5
+// - Portfolio title at Z≈5.5
 // - Camera starts at Z=28, ends at Z=8 (in front of avatar)
 const ENTRANCE_DOORS_Z = 22;
 
@@ -44,7 +45,7 @@ const ENTRANCE_DOORS_Z = 22;
  * Flow:
  * 1. Preloader fades out -> user sees 3D entrance doors
  * 2. Click doors -> they open + camera flies through
- * 3. Behind doors: infinite corridor with ITOM
+ * 3. Behind doors: infinite portfolio route
  */
 const Experience = ({
     onSceneReady,
@@ -83,6 +84,14 @@ const Experience = ({
     useEffect(() => {
         setSceneAudioMode(sceneAudioMode);
     }, [sceneAudioMode, setSceneAudioMode]);
+
+    // The landing-page music predates the scene-aware audio system. Stop it
+    // once the user boards so the train and each existing room own their sound.
+    useEffect(() => {
+        if (hasEntered) {
+            pauseBackgroundMusic();
+        }
+    }, [hasEntered]);
 
     const handleNavigationIntent = useCallback(({ direction }) => {
         if (

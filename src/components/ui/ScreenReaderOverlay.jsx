@@ -1,5 +1,13 @@
 import { useScene } from '../../context/SceneContext';
 import { useGalleryProjects, useStudioContent, useAwards } from '../../hooks/useSanityData';
+import {
+    PORTFOLIO_AWARDS,
+    PORTFOLIO_CONTACT,
+    PORTFOLIO_EXPERIENCE,
+    PORTFOLIO_PROFILE,
+    PORTFOLIO_PROJECTS,
+    PORTFOLIO_STUDIO_ITEMS
+} from '../../config/portfolioContent';
 import '../../styles/ScreenReaderOverlay.scss';
 
 /**
@@ -13,9 +21,14 @@ const ScreenReaderOverlay = () => {
     const { hasEntered, isInRoom, currentRoom, teleportTo, requestExit } = useScene();
     
     // Pobieranie danych do wygenerowania niewidocznego HTML-a dla SEO / robotów
-    const projects = useGalleryProjects();
-    const studio = useStudioContent();
-    const awards = useAwards();
+    const projects = useGalleryProjects() || PORTFOLIO_PROJECTS;
+    const studio = useStudioContent() || PORTFOLIO_STUDIO_ITEMS;
+    const sanityAwards = useAwards();
+    const awards = sanityAwards || (PORTFOLIO_AWARDS.length > 0 ? {
+        sotd: { items: PORTFOLIO_AWARDS.filter((award) => award.category === 'innovation') },
+        sotm: { items: PORTFOLIO_AWARDS.filter((award) => award.category === 'basketball') },
+        other: { items: PORTFOLIO_AWARDS.filter((award) => award.category === 'badminton') }
+    } : null);
 
     return (
         <div className="sr-overlay" role="complementary" aria-label="Accessible navigation for 3D portfolio">
@@ -26,11 +39,11 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>ITom — Creative Developer Portfolio</h1>
+                <h1>{PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to ITom's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to {PORTFOLIO_PROFILE.name}'s interactive 3D portfolio. Follow the train route to explore.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -84,17 +97,29 @@ const ScreenReaderOverlay = () => {
                                         <h4>My Awards</h4>
                                         <ul>
                                             {awards.sotd && awards.sotd.items && awards.sotd.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                                <li key={i}>{a.label} — {a.result || a.date} ({a.period || 'Date recorded separately'}) {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
                                             {awards.sotm && awards.sotm.items && awards.sotm.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                                <li key={i}>{a.label} — {a.result || a.date} ({a.period || 'Date recorded separately'}) {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
                                             {awards.other && awards.other.items && awards.other.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                                <li key={i}>{a.label} — {a.result || a.date} ({a.period || 'Date recorded separately'}) {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
                                         </ul>
                                     </section>
                                 )}
+
+                                <section>
+                                    <h4>Professional Experience</h4>
+                                    <ul>
+                                        {PORTFOLIO_EXPERIENCE.map((experience) => (
+                                            <li key={experience.id || experience.company}>
+                                                <strong>{experience.company}</strong> — {experience.role} ({experience.period})
+                                                <p>{experience.detailSummary || experience.description}</p>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
                             </div>
                         )}
                         {currentRoom === 'gallery' && (
@@ -118,13 +143,21 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'contact' && (
                             <div aria-label="Contact room content">
                                 <h3>Contact Me</h3>
-                                <p>Find my social media links displayed as floating barrels. Click to visit my profiles on LinkedIn, GitHub, and other platforms.</p>
+                                <p>Contact YiKai Tang by email or through a verified professional profile.</p>
+                                <ul>
+                                    <li><a href={`mailto:${PORTFOLIO_CONTACT.email}`}>Email YiKai Tang</a></li>
+                                    {PORTFOLIO_CONTACT.links.map((link) => (
+                                        <li key={link.id}>
+                                            <a href={link.url}>Visit YiKai Tang on {link.label}</a>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                         {currentRoom === 'studio' && (
                             <div aria-label="Studio room content">
                                 <h3>The Studio</h3>
-                                <p>Explore my experience and skills on rotating monitors. Click a monitor to read detailed information about my work.</p>
+                                <p>Engineering notes explain selected product workflows, system architecture, delivery methods, and background processing patterns.</p>
 
                                 {studio && studio.length > 0 && (
                                     <ul>

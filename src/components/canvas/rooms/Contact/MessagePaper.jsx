@@ -150,13 +150,11 @@ const SmoothButton = ({ texture, onClick, position, size, text, fontPath }) => {
 // Set VITE_WEB3FORMS_KEY in .env (local dev) and in Cloudflare Pages dashboard (production).
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 
-// Only these domains are allowed to submit the form.
-// Anyone cloning the repo and running on localhost will be silently blocked.
-const ALLOWED_ORIGINS = [
-    'itomdev.com',
-    'www.itomdev.com',
-    'portfolio-itom.pages.dev',
-];
+// Production origins are supplied only after YiKai Tang's public domain is confirmed.
+const ALLOWED_ORIGINS = (import.meta.env.VITE_CONTACT_ALLOWED_ORIGINS || 'localhost,127.0.0.1')
+    .split(',')
+    .map((domain) => domain.trim())
+    .filter(Boolean);
 
 // ═══════════════════════════════════════════════════════════════════════
 // 2026 Advanced Anti-Spam System

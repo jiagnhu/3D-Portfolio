@@ -5,9 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 let journeyState = {};
+let destinationCamera = {};
 
 try {
     journeyState = await import('../src/utils/trainJourneyState.js');
+    destinationCamera = await import('../src/utils/trainDestinationCamera.js');
 } catch {
     // The first run is expected to fail until the shared journey state exists.
 }
@@ -181,6 +183,19 @@ test('mirrors the proven side-door path for left and right station stops', () =>
     assert.match(controllerSource, /sideDirection \* DESTINATION_CAMERA_X/);
     assert.match(portalSource, /getTrainSideDirection/);
     assert.match(portalSource, /sideDirection \* WALL_X/);
+});
+
+test('centers the Studio handoff on the room axis without changing other room compositions', () => {
+    const getEntryLookZ = destinationCamera.getDestinationEntryLookZ;
+    const disembarkSource = controllerSource.slice(
+        controllerSource.indexOf('const startDisembark'),
+        controllerSource.indexOf('const startReturn')
+    );
+
+    assert.equal(typeof getEntryLookZ, 'function');
+    assert.equal(getEntryLookZ?.({ roomId: 'studio', doorWorldZ: -20 }), -20);
+    assert.equal(getEntryLookZ?.({ roomId: 'about', doorWorldZ: -36 }), -37.2);
+    assert.match(disembarkSource, /const destinationLookZ = getDestinationEntryLookZ/);
 });
 
 test('keeps each destination name visible as a side-door exit marker while riding', () => {

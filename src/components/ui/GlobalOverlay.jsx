@@ -237,7 +237,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
     });
 
     // --- KONFIGURACJA MASKI (SPOTLIGHT - CZARNA DZIURA) ---
-    const maskStyle = (content.layout === 'certificate_grid') ? {
+    const maskStyle = (content.layout === 'certificate_grid' || content.layout === 'experience_detail') ? {
         maskImage: 'none',
         WebkitMaskImage: 'none'
     } : isMobile ? {
@@ -322,6 +322,15 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                             right: 'auto',
                             bottom: 'auto',
                             transform: isOpen ? 'translate(-50%, -50%)' : 'translate(-50%, 100%)',
+                        } : content.layout === 'experience_detail' ? {
+                            width: isMobile ? '94vw' : 'clamp(720px, 82vw, 1080px)',
+                            height: isMobile ? '84vh' : 'min(78vh, 760px)',
+                            maxHeight: '88vh',
+                            left: '50%',
+                            top: '50%',
+                            right: 'auto',
+                            bottom: 'auto',
+                            transform: isOpen ? 'translate(-50%, -50%) rotate(-0.35deg)' : 'translate(-50%, 100%) rotate(4deg)',
                         } : {})
                     }}
                     className="studio-paper-card"
@@ -423,8 +432,14 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                     padding: isMobile ? '1rem 0.5rem 2rem 0.5rem' : '1rem 2rem 2rem 1rem',
                                     ...getStaggerStyle(200)
                                 }}>
-                                {content.items?.map((item, index) => (
-                                    <div key={index} style={{
+                                {content.items?.map((item, index) => {
+                                    const itemUrl = item.url || content.url || null;
+                                    const itemMeta = [item.period, item.result, item.date]
+                                        .filter(Boolean)
+                                        .join(' · ');
+
+                                    return (
+                                    <div key={item.id || index} style={{
                                         display: 'flex',
                                         flexDirection: 'column',
                                         gap: '0.8rem',
@@ -433,12 +448,14 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                         border: '2px solid #1a1a1a',
                                         boxShadow: '4px 4px 0px rgba(0,0,0,0.1)',
                                         transition: 'transform 0.2s',
-                                        cursor: 'pointer',
+                                        cursor: itemUrl ? 'pointer' : 'default',
                                         borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
                                     }}
                                         onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
                                         onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-                                        onClick={() => window.open(item.url || content.url || '#', '_blank')}
+                                        onClick={() => {
+                                            if (itemUrl) window.open(itemUrl, '_blank', 'noopener,noreferrer');
+                                        }}
                                     >
                                         <div style={{
                                             position: 'relative',
@@ -469,11 +486,23 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                                 {item.label}
                                             </h4>
                                             <span style={{ fontSize: '1.1rem', color: '#4a4a4a', fontFamily: "'Cabin Sketch', cursive", fontWeight: 700 }}>
-                                                {item.date}
+                                                {itemMeta}
                                             </span>
+                                            {item.description && (
+                                                <p style={{
+                                                    margin: '0.7rem 0 0',
+                                                    fontSize: '0.95rem',
+                                                    lineHeight: 1.45,
+                                                    color: '#555',
+                                                    fontFamily: "'Cabin Sketch', cursive"
+                                                }}>
+                                                    {item.description}
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
 
                             {/* Custom torn-paper scrollbar */}
@@ -493,6 +522,132 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                     />
                                 </div>
                             )}
+                        </div>
+                    ) : content.layout === 'experience_detail' ? (
+                        <div
+                            ref={scrollContainerRef}
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: isMobile ? '1fr' : 'minmax(0, 1.08fr) minmax(300px, 0.92fr)',
+                                gap: isMobile ? '1.2rem' : '2rem',
+                                flex: 1,
+                                minHeight: 0,
+                                overflowY: 'auto',
+                                overflowX: 'hidden',
+                                padding: isMobile ? '0 0.2rem 1rem 0' : '0.2rem 0.5rem 0.5rem 0',
+                                ...getStaggerStyle(200)
+                            }}
+                        >
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+                                <div style={{
+                                    position: 'relative',
+                                    aspectRatio: '1568 / 1003',
+                                    border: '2px solid #1a1a1a',
+                                    backgroundColor: '#eeeae0',
+                                    overflow: 'hidden',
+                                    boxShadow: '5px 6px 0 rgba(26,26,26,0.12)',
+                                    borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
+                                }}>
+                                    <img
+                                        src={content.image}
+                                        alt=""
+                                        decoding="async"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                                    />
+                                </div>
+
+                                <div style={{
+                                    padding: '0.85rem 1rem',
+                                    border: '1.5px dashed rgba(26,26,26,0.45)',
+                                    background: 'rgba(255,255,255,0.48)'
+                                }}>
+                                    <div style={{
+                                        fontFamily: "'Cabin Sketch', cursive",
+                                        fontWeight: 700,
+                                        fontSize: '1rem',
+                                        color: '#1a1a1a'
+                                    }}>
+                                        {content.company}
+                                    </div>
+                                    <div style={{ marginTop: '0.25rem', color: '#5f5b54', fontSize: '0.88rem' }}>
+                                        {content.role} · {content.period}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                <p style={{
+                                    margin: 0,
+                                    lineHeight: 1.6,
+                                    color: '#333',
+                                    fontSize: isMobile ? '0.92rem' : '1rem'
+                                }}>
+                                    {content.description}
+                                </p>
+
+                                {content.highlights?.length > 0 && (
+                                    <section>
+                                        <h3 style={{
+                                            margin: '0 0 0.65rem',
+                                            fontFamily: "'Rubik Scribble', cursive",
+                                            fontSize: '1.18rem'
+                                        }}>
+                                            What I contributed
+                                        </h3>
+                                        <ul style={{
+                                            margin: 0,
+                                            paddingLeft: '1.15rem',
+                                            display: 'grid',
+                                            gap: '0.55rem',
+                                            color: '#3f3c37',
+                                            fontSize: '0.9rem',
+                                            lineHeight: 1.45
+                                        }}>
+                                            {content.highlights.map((highlight) => (
+                                                <li key={highlight}>{highlight}</li>
+                                            ))}
+                                        </ul>
+                                    </section>
+                                )}
+
+                                {content.technologies?.length > 0 && (
+                                    <section>
+                                        <h3 style={{
+                                            margin: '0 0 0.65rem',
+                                            fontFamily: "'Rubik Scribble', cursive",
+                                            fontSize: '1.18rem'
+                                        }}>
+                                            Working context
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                                            {content.technologies.map((technology) => (
+                                                <span key={technology} style={{
+                                                    border: '1.5px solid #3f3c37',
+                                                    padding: '0.28rem 0.55rem',
+                                                    fontSize: '0.78rem',
+                                                    background: '#f6f1e6',
+                                                    borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
+                                                }}>
+                                                    {technology}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </section>
+                                )}
+
+                                {content.note && (
+                                    <p style={{
+                                        margin: 'auto 0 0',
+                                        paddingTop: '0.8rem',
+                                        borderTop: '1px dashed #aaa59a',
+                                        color: '#6a655c',
+                                        fontSize: '0.78rem',
+                                        lineHeight: 1.4
+                                    }}>
+                                        Record note: {content.note}
+                                    </p>
+                                )}
+                            </div>
                         </div>
                     ) : (
                         /* === LAYOUT: DEFAULT (The Studio Style) === */
@@ -527,20 +682,22 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                             </p>
 
                             {/* Action Button */}
-                            <div style={{
-                                marginTop: 'auto',
-                                paddingTop: '1rem',
-                                ...getStaggerStyle(400)
-                            }}>
-                                <a
-                                    href={content.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="studio-action-button"
-                                >
-                                    Open Link ↗
-                                </a>
-                            </div>
+                            {content.url && (
+                                <div style={{
+                                    marginTop: 'auto',
+                                    paddingTop: '1rem',
+                                    ...getStaggerStyle(400)
+                                }}>
+                                    <a
+                                        href={content.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="studio-action-button"
+                                    >
+                                        Open Link ↗
+                                    </a>
+                                </div>
+                            )}
                         </>
                     )}
                 </div>

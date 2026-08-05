@@ -8,9 +8,15 @@ import { useScene } from '../../../../context/SceneContext';
 import '../../shaders/RevealBasicMaterial'; // Registers brush-stroke reveal for BasicMaterial
 import { isTouchDevice } from '../../../../utils/deviceDetect';
 import { useAwards } from '../../../../hooks/useSanityData';
+import {
+    PORTFOLIO_AWARDS,
+    PORTFOLIO_EXPERIENCE,
+    PORTFOLIO_PROFILE
+} from '../../../../config/portfolioContent';
 
 // Reusable Vector3 to avoid allocations in event handlers
 const _tempVec3 = new THREE.Vector3();
+const ABOUT_PORTRAIT_TEXTURE = '/textures/about/yikai-tang-portrait-sketch.webp';
 
 /**
  * InfiniteSkyManager Component
@@ -258,10 +264,10 @@ const InfiniteSkyManager = ({ scrollProgressRef }) => {
  * Elements spread apart as they approach camera
  */
 const IntroMilestone = ({ z, scrollProgressRef }) => {
-    // Load avatar texture
-    const avatarTexture = useLoader(THREE.TextureLoader, '/textures/about/awatarnachmurce.webp');
     const { camera, viewport } = useThree();
     const isTouch = isTouchDevice();
+    const portraitTexture = useLoader(THREE.TextureLoader, ABOUT_PORTRAIT_TEXTURE);
+    portraitTexture.colorSpace = THREE.SRGBColorSpace;
 
     // Refs for all animated elements
     const groupRef = useRef();
@@ -273,12 +279,6 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
 
     // Base positions
     const baseY = 2;
-
-    // Calculate aspect ratio
-    // LEGACY FIX: Use original dimensions (2816x1536) to prevent stretching
-    const legacyAspectRatio = 2816 / 1536; 
-    const avatarWidth = 6; // Zwiększony rozmiar awatara na chmurce
-    const avatarHeight = avatarWidth / legacyAspectRatio;
 
     // Animation: floating + spread apart when close
     useFrame((state) => {
@@ -352,7 +352,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                TOMASZ SZMAJDA
+                {PORTFOLIO_PROFILE.name.toUpperCase()}
             </Text>
 
             {/* Subtitle - Brand (spreads right) */}
@@ -365,19 +365,24 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/CabinSketch-Regular.ttf"
             >
-                (ITOM)
+                ({PORTFOLIO_PROFILE.brand})
             </Text>
 
-            {/* Avatar on cloud - floating + spreads up-left */}
-            <mesh ref={avatarRef} position={[0, baseY, 0]}>
-                <planeGeometry args={[avatarWidth, avatarHeight]} />
-                <meshBasicMaterial color="#e0e0e0"
-                    map={avatarTexture}
-                    transparent
-                    side={THREE.DoubleSide}
-                    depthWrite={false}
-                />
-            </mesh>
+            {/* Generated from YiKai Tang's approved portrait reference. */}
+            <group ref={avatarRef} position={[0, baseY, 0]}>
+                <mesh>
+                    <circleGeometry args={[1.65, 64]} />
+                    <meshBasicMaterial
+                        map={portraitTexture}
+                        side={THREE.DoubleSide}
+                        toneMapped={false}
+                    />
+                </mesh>
+                <mesh position={[0, 0, 0.01]}>
+                    <ringGeometry args={[1.57, 1.66, 64]} />
+                    <meshBasicMaterial color="#171717" side={THREE.DoubleSide} />
+                </mesh>
+            </group>
 
             {/* Motto - Line 1 (spreads right) */}
             <Text
@@ -390,7 +395,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                "Crafting digital experiences
+                "From complex product ideas
             </Text>
 
             {/* Motto - Line 2 (spreads left) */}
@@ -404,68 +409,59 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                that push creative boundaries"
+                to production-ready software"
             </Text>
         </group>
     );
 };
 
-/**
- * MOCK DATA FOR AWARDS
- */
+const getPortfolioAwardsByCategory = (category) => (
+    PORTFOLIO_AWARDS.filter((award) => award.category === category)
+);
+
 const AWARDS_DATA = {
     featured: {
         id: 'award-featured',
         layout: 'certificate_grid',
-        title: 'Featured Projects Collection',
-        items: [
-            { label: 'Featured - Awwwards', date: 'May 2025', image: '/textures/about/FEATURED.webp', url: 'https://awwwards.com' },
-            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: '/textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
-            { label: 'Featured - The FWA', date: 'July 2025', image: '/textures/about/FEATURED.webp', url: 'https://thefwa.com' },
-            { label: 'Featured - Behance', date: 'August 2025', image: '/textures/about/FEATURED.webp', url: 'https://behance.net' },
-        ],
+        title: 'Personal Achievements',
+        items: PORTFOLIO_AWARDS,
         platformConfig: {
-            label: 'HONOR',
+            label: 'ACHIEVEMENT',
             color: '#1a1a1a',
-            icon: '⭐'
+            icon: '★'
         }
     },
     sotd: {
-        id: 'award-sotd',
+        id: 'achievement-innovation',
         layout: 'certificate_grid',
-        title: 'Site of the Day Awards',
-        items: [
-            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: '/textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
-            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
-            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
-            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
-        ],
+        title: 'Innovation & Making',
+        items: getPortfolioAwardsByCategory('innovation'),
         platformConfig: {
-            label: 'AWARD',
+            label: 'INNOVATION',
             color: '#1a1a1a',
-            icon: '🏆'
+            icon: '◆'
         }
     },
     sotm: {
-        id: 'award-sotm',
+        id: 'achievement-basketball',
         layout: 'certificate_grid',
-        title: 'Site of the Month Awards',
-        items: [],
+        title: 'Basketball Team Achievement',
+        items: getPortfolioAwardsByCategory('basketball'),
         platformConfig: {
-            label: 'AWARD',
+            label: 'TEAM SPORT',
             color: '#1a1a1a',
-            icon: '📅'
+            icon: '●'
         }
     },
     other: {
-        id: 'award-other',
+        id: 'achievement-badminton',
         layout: 'certificate_grid',
-        title: 'Other Awards',
-        items: [],
+        title: 'Badminton Mixed Doubles Achievement',
+        items: getPortfolioAwardsByCategory('badminton'),
         platformConfig: {
-            label: 'PRESTIGE',
+            label: 'MIXED DOUBLES',
             color: '#1a1a1a',
-            icon: '👑'
+            icon: '◇'
         }
     }
 };
@@ -499,12 +495,12 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
     const sotyHideDelayRef = useRef();
 
     // Load textures
-    const sotyTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTY.webp');
-    const sotdTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTD.webp');
-    const sotmTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTM.webp');
-    const sotyPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTY.webp' : '/textures/about/SOTY_painted.webp');
-    const sotdPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTD.webp' : '/textures/about/SOTD_painted.webp');
-    const sotmPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTM.webp' : '/textures/about/SOTM_painted.webp');
+    const sotyTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/badminton-mixed-doubles-record.svg');
+    const sotdTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/paper-spinning-top-record.svg');
+    const sotmTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/basketball-team-record.svg');
+    const sotyPaintedTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/badminton-mixed-doubles-record.svg');
+    const sotdPaintedTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/paper-spinning-top-record.svg');
+    const sotmPaintedTexture = useLoader(THREE.TextureLoader, '/textures/about/achievements/basketball-team-record.svg');
     const buttonTexture = useLoader(THREE.TextureLoader, '/textures/about/button.webp');
     const buttonPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/button.webp' : '/textures/about/button_painted.webp');
 
@@ -518,9 +514,8 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
     buttonTexture.colorSpace = THREE.SRGBColorSpace;
     buttonPaintedTexture.colorSpace = THREE.SRGBColorSpace;
 
-    // Calculate aspect ratios
-    // LEGACY FIX: Use original dimensions for cards (2400x1760) and buttons (894x208)
-    const cardLegacyAspect = 2400 / 1760;
+    // Personal achievement records use a portrait document ratio (800x1120).
+    const cardLegacyAspect = 800 / 1120;
     const buttonLegacyAspect = 894 / 208;
 
     // Base height for cards
@@ -624,7 +619,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                AWARDS
+                ACHIEVEMENTS
             </Text>
 
             {/* === SOTD (behind SOTY, rendered second) === */}
@@ -673,7 +668,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTD
+                    INNOVATION
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -734,7 +729,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTM
+                    BASKETBALL
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -794,7 +789,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    OTHER
+                    BADMINTON
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -812,33 +807,146 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
     );
 };
 
+const EXPERIENCE_CARD_WIDTH = 5.8;
+const EXPERIENCE_CARD_HEIGHT = 4.85;
+const EXPERIENCE_IMAGE_WIDTH = 5.35;
+const EXPERIENCE_IMAGE_HEIGHT = 3.42;
+
+const ExperienceCard = ({ experience, groupRef, position }) => {
+    const { openOverlay } = useScene();
+    const sourceTexture = useLoader(THREE.TextureLoader, experience.image);
+    const texture = useMemo(() => {
+        const clonedTexture = sourceTexture.clone();
+        clonedTexture.colorSpace = THREE.SRGBColorSpace;
+        clonedTexture.needsUpdate = true;
+        return clonedTexture;
+    }, [sourceTexture]);
+    const innerRef = useRef();
+    const [hovered, setHovered] = useState(false);
+
+    useEffect(() => {
+        return () => {
+            document.body.style.cursor = 'auto';
+            texture.dispose();
+        };
+    }, [texture]);
+
+    useFrame((_, delta) => {
+        if (!innerRef.current) return;
+        const targetScale = hovered ? 1.035 : 1;
+        const damping = 1 - Math.exp(-9 * delta);
+        innerRef.current.scale.lerp(
+            _tempVec3.set(targetScale, targetScale, targetScale),
+            damping
+        );
+    });
+
+    const handlePointerOver = (event) => {
+        event.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+    };
+
+    const handlePointerOut = (event) => {
+        event.stopPropagation();
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+    };
+
+    const handleClick = (event) => {
+        event.stopPropagation();
+        openOverlay({
+            id: experience.id,
+            layout: 'experience_detail',
+            platformConfig: { label: 'Career record' },
+            title: experience.detailTitle || experience.company,
+            company: experience.company,
+            role: experience.role,
+            period: experience.period,
+            description: experience.detailSummary || experience.description,
+            image: experience.image,
+            highlights: experience.highlights || [],
+            technologies: experience.technologies || [],
+            note: experience.note || null
+        });
+    };
+
+    return (
+        <group ref={groupRef} position={position}>
+            <group
+                ref={innerRef}
+                onPointerOver={handlePointerOver}
+                onPointerOut={handlePointerOut}
+                onClick={handleClick}
+            >
+                <mesh position={[0.14, -0.14, -0.04]}>
+                    <planeGeometry args={[EXPERIENCE_CARD_WIDTH, EXPERIENCE_CARD_HEIGHT]} />
+                    <meshBasicMaterial color="#bbb8b0" side={THREE.DoubleSide} />
+                </mesh>
+
+                <mesh>
+                    <planeGeometry args={[EXPERIENCE_CARD_WIDTH, EXPERIENCE_CARD_HEIGHT]} />
+                    <meshBasicMaterial color={hovered ? '#fffdf7' : '#f5f2e9'} side={THREE.DoubleSide} />
+                </mesh>
+
+                <mesh position={[0, 0.48, 0.025]}>
+                    <planeGeometry args={[EXPERIENCE_IMAGE_WIDTH, EXPERIENCE_IMAGE_HEIGHT]} />
+                    <meshBasicMaterial map={texture} color="#ffffff" side={THREE.DoubleSide} />
+                </mesh>
+
+                <mesh position={[0, -1.74, 0.02]}>
+                    <planeGeometry args={[EXPERIENCE_IMAGE_WIDTH, 0.86]} />
+                    <meshBasicMaterial color="#fbfaf5" side={THREE.DoubleSide} />
+                </mesh>
+
+                <Text
+                    position={[0, -1.52, 0.06]}
+                    fontSize={0.27}
+                    color="#1a1a1a"
+                    anchorX="center"
+                    anchorY="middle"
+                    font="/fonts/CabinSketch-Bold.ttf"
+                    maxWidth={5}
+                    textAlign="center"
+                >
+                    {experience.company.toUpperCase()}
+                </Text>
+                <Text
+                    position={[0, -1.86, 0.06]}
+                    fontSize={0.19}
+                    color="#555555"
+                    anchorX="center"
+                    anchorY="middle"
+                    font="/fonts/CabinSketch-Regular.ttf"
+                >
+                    {experience.role} · {experience.period}
+                </Text>
+                <Text
+                    position={[0, -2.18, 0.06]}
+                    fontSize={0.14}
+                    color={hovered ? '#315d74' : '#77736c'}
+                    anchorX="center"
+                    anchorY="middle"
+                    font="/fonts/CabinSketch-Bold.ttf"
+                >
+                    CLICK TO VIEW THE FULL JOURNEY →
+                </Text>
+            </group>
+        </group>
+    );
+};
+
 /**
- * JOURNEY Milestone - Floating Islands
- * UO Island (left) and Freelance Island (right) floating in clouds
+ * JOURNEY Milestone - interactive career records floating in the sky.
  */
 const JourneyMilestone = ({ z, scrollProgressRef }) => {
-    const { camera, viewport } = useThree();
     const isTouch = isTouchDevice();
     const groupRef = useRef();
     const uoRef = useRef();
     const freelanceRef = useRef();
 
-    // Load textures
-    const uoTexture = useLoader(THREE.TextureLoader, '/textures/about/uowyspa.webp');
-    const freelanceTexture = useLoader(THREE.TextureLoader, '/textures/about/freelancewyspa.webp');
-
-    // Texture settings
-    uoTexture.colorSpace = THREE.SRGBColorSpace;
-    freelanceTexture.colorSpace = THREE.SRGBColorSpace;
-
-    // Calculate aspect ratios to keep images 1:1 (not stretched)
-    // LEGACY FIX: Use original dimensions (2816x1536)
-    const islandLegacyAspect = 2816 / 1536;
-    const uoAspect = islandLegacyAspect;
-    const freelanceAspect = islandLegacyAspect;
-
-    // Base height for islands - width will adjust automatically
-    const islandHeight = 4.5;
+    const primaryExperience = PORTFOLIO_EXPERIENCE[0];
+    const schoolExperience = PORTFOLIO_EXPERIENCE[2];
 
     useFrame((state) => {
         if (!groupRef.current) return;
@@ -868,27 +976,24 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
             revealFactor = 1;
         }
 
-        // Floating animation (bobbing)
-        // UO Island (Left)
+        // Floating animation (bobbing). Both desktop cards share a baseline so
+        // their independent motion never causes one card to cover the other.
         if (uoRef.current) {
-            // === EDYTUJ POZYCJE TUTAJ (UO) ===
-            const startY = -2;
-            const endY = 1.5;
+            const startY = isTouch ? -5 : -3;
+            const endY = isTouch ? 1.6 : 0.65;
 
             const currentBaseY = startY + revealFactor * (endY - startY);
-            uoRef.current.position.y = currentBaseY + Math.sin(time * 0.5) * 0.2;
-            uoRef.current.rotation.z = Math.sin(time * 0.3) * 0.05;
+            uoRef.current.position.y = currentBaseY + Math.sin(time * 0.42) * 0.1;
+            uoRef.current.rotation.z = -0.018 + Math.sin(time * 0.26) * 0.008;
         }
 
-        // Freelance Island (Right)
         if (freelanceRef.current) {
-            // === EDYTUJ POZYCJE TUTAJ (Freelance) ===
-            const startY = -1;
-            const endY = 2.5;
+            const startY = isTouch ? -7 : -3;
+            const endY = isTouch ? -3.65 : 0.65;
 
             const currentBaseY = startY + revealFactor * (endY - startY);
-            freelanceRef.current.position.y = currentBaseY + Math.sin(time * 0.4 + 2) * 0.25;
-            freelanceRef.current.rotation.z = Math.sin(time * 0.2 + 1) * -0.05;
+            freelanceRef.current.position.y = currentBaseY + Math.sin(time * 0.4 + 2) * 0.1;
+            freelanceRef.current.rotation.z = 0.018 + Math.sin(time * 0.24 + 1) * -0.008;
         }
     });
 
@@ -896,7 +1001,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
         <group ref={groupRef} position={[0, 0, z]}>
             {/* Title */}
             <Text
-                position={[0, 5, 0.3]}
+                position={[0, isTouch ? 7.1 : 5.4, 0.3]}
                 fontSize={1.2}
                 color="#1a1a1a"
                 anchorX="center"
@@ -908,7 +1013,7 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 
             {/* Subtitle */}
             <Text
-                position={[0, 4.2, 0.3]}
+                position={[0, isTouch ? 6.35 : 4.62, 0.3]}
                 fontSize={0.35}
                 color="#555555"
                 anchorX="center"
@@ -918,51 +1023,16 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 My path so far...
             </Text>
 
-            {/* === UO ISLAND (Left) === */}
-            <group ref={uoRef} position={[-3.5, -1, 0]}>
-                <mesh>
-                    <planeGeometry args={[islandHeight * uoAspect, islandHeight]} />
-                    <meshBasicMaterial color="#e0e0e0"
-                        map={uoTexture}
-                        transparent
-                        side={THREE.DoubleSide}
-                    />
-                </mesh>
-                {/* NAPIS NA WYSPIE (UO) - EDYTUJ TUTAJ */}
-                <Text
-                    position={[0.1, -0.85, 0.1]} // POZYCJA (X, Y, Z)
-                    fontSize={0.4}           // WIELKOŚĆ
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    2025-NOW
-                </Text>
-            </group>
-
-            {/* === FREELANCE ISLAND (Right) === */}
-            <group ref={freelanceRef} position={[3.5, -2, 0.5]}>
-                <mesh>
-                    <planeGeometry args={[islandHeight * freelanceAspect, islandHeight]} />
-                    <meshBasicMaterial color="#e0e0e0"
-                        map={freelanceTexture}
-                        transparent
-                        side={THREE.DoubleSide}
-                    />
-                </mesh>
-                {/* NAPIS NA WYSPIE (Freelance) - EDYTUJ TUTAJ */}
-                <Text
-                    position={[0, -0.65, 0.1]} // POZYCJA (X, Y, Z)
-                    fontSize={0.5}           // WIELKOŚĆ
-                    color="#1a1a1a"
-                    anchorX="center"
-                    anchorY="middle"
-                    font="/fonts/CabinSketch-Bold.ttf"
-                >
-                    2023-NOW
-                </Text>
-            </group>
+            <ExperienceCard
+                experience={primaryExperience}
+                groupRef={uoRef}
+                position={[isTouch ? 0 : -3.45, -3, 0]}
+            />
+            <ExperienceCard
+                experience={schoolExperience}
+                groupRef={freelanceRef}
+                position={[isTouch ? 0 : 3.45, -3, 0.35]}
+            />
         </group>
     );
 };
@@ -975,21 +1045,13 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 // Balloon configuration: size category, texture path, position offset
 // === EDYTUJ WYSOKOŚĆ TUTAJ (zmień wartość 'y' dla każdego balona) ===
 const BALLOON_CONFIG = [
-    // Large balloons (main skills) - front and center
+    // Only technologies confirmed in YiKai Tang's profile are displayed.
     { texture: '/textures/about/reactduzybalon.webp', paintedTexture: '/textures/about/reactduzybalon_painted.webp', label: 'React', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
-    { texture: '/textures/about/threejsduzybalon.webp', paintedTexture: '/textures/about/threejsduzybalon_painted.webp', label: 'Three.js', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
-    { texture: '/textures/about/GSAPduzybalon.webp', paintedTexture: '/textures/about/GSAPduzybalon_painted.webp', label: 'GSAP', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
-
-    // Medium balloons - scattered around
     { texture: '/textures/about/JSSREDNIBALON.webp', paintedTexture: '/textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
     { texture: '/textures/about/csssrednibalon.webp', paintedTexture: '/textures/about/csssrednibalon_painted.webp', label: 'CSS', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
     { texture: '/textures/about/nextjssrednibalon.webp', paintedTexture: '/textures/about/nextjssrednibalon_painted.webp', label: 'Next.js', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
-
-    // Small balloons - background accents
     { texture: '/textures/about/htmlmalybalon.webp', paintedTexture: '/textures/about/htmlmalybalon_painted.webp', label: 'HTML', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
-    { texture: '/textures/about/gitmalybalon.webp', paintedTexture: '/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
-    { texture: '/textures/about/figmamalybalon.webp', paintedTexture: '/textures/about/figmamalybalon_painted.webp', label: 'Figma', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
-    { texture: '/textures/about/firebasemalybalon.webp', paintedTexture: '/textures/about/firebasemalybalon_painted.webp', label: 'Firebase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
+    { texture: '/textures/about/gitmalybalon.webp', paintedTexture: '/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 }
 ];
 
 // Size multipliers for balloon categories
@@ -1038,8 +1100,6 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
     // LEGACY FIX: Use original aspect ratios from BALLOON_CONFIG or hardcoded for categories
     const legacyAspects = {
         'reactduzybalon.webp': 736 / 1447,
-        'threejsduzybalon.webp': 1141 / 1964,
-        'GSAPduzybalon.webp': 1.0, // GSAP balloon is square
         'default_small_medium': 631 / 1482 // Common ratio for others
     };
     

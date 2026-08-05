@@ -134,28 +134,25 @@ export const GALLERY_TEXTURES_BASE = [
     '/textures/gallery/bird_gray.webp',
     '/textures/gallery/klamerka.webp',
     '/textures/gallery/openliveproject.webp',
+    '/textures/gallery/projects/raneen-village.webp',
+    '/textures/gallery/projects/raneen-village-painted.webp',
+    '/textures/gallery/projects/clever-panda.webp',
+    '/textures/gallery/projects/clever-panda-painted.webp',
+    '/textures/gallery/projects/paperflow.webp',
+    '/textures/gallery/projects/paperflow-painted.webp',
+    '/textures/gallery/projects/bookfooked.webp',
+    '/textures/gallery/projects/bookfooked-painted.webp',
 ];
 
 export const GALLERY_TEXTURES_VERSIONED = [
-    // Project cards
-    'monetuneprzod',
-    'timberkittyprzod',
-    'youngmultiprzod',
-    'bioprzod',
     // Card back
     'tylkartki',
     'przyciskdotylukartki',
-    // Tech stack logos
+    // Confirmed tech-stack logos used by current case studies
     'csslogo',
-    'elementorlogo',
-    'firebaselogo',
     'htmllogo',
     'jslogo',
-    'netlifylogo',
     'phplogo',
-    'reactlogo',
-    'tailwindlogo',
-    'wordpresslogo',
 ];
 
 export const GALLERY_TEXTURES = [
@@ -180,48 +177,30 @@ export const CONTACT_TEXTURES = [
 
 // About Room textures (loaded via useLoader(TextureLoader))
 export const ABOUT_TEXTURES = [
-    // Avatar
-    '/textures/about/awatarnachmurce.webp',
-    // Awards
-    '/textures/about/SOTY.webp',
-    '/textures/about/SOTY_painted.webp',
-    '/textures/about/SOTD.webp',
-    '/textures/about/SOTD_painted.webp',
-    '/textures/about/SOTM.webp',
-    '/textures/about/SOTM_painted.webp',
+    // Generated portrait used by the About intro milestone.
+    '/textures/about/yikai-tang-portrait-sketch.webp',
+    // Illustrated career records used by the interactive Journey cards.
+    '/textures/about/experience/product-engineering-journey.webp',
+    '/textures/about/experience/school365-smart-campus.webp',
+    // Personal achievement records; these are summaries, not certificate scans.
+    '/textures/about/achievements/paper-spinning-top-record.svg',
+    '/textures/about/achievements/basketball-team-record.svg',
+    '/textures/about/achievements/badminton-mixed-doubles-record.svg',
     '/textures/about/button.webp',
     '/textures/about/button_painted.webp',
-    // Award images (for overlay)
-    '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp',
-    '/textures/about/SOTDAYYOUNGMULTIGSAP.webp',
-    '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp',
-    '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp',
-    // Journey islands
-    '/textures/about/uowyspa.webp',
-    '/textures/about/freelancewyspa.webp',
-    // Skill balloons - large
+    // Confirmed skill balloons
     '/textures/about/reactduzybalon.webp',
     '/textures/about/reactduzybalon_painted.webp',
-    '/textures/about/threejsduzybalon.webp',
-    '/textures/about/threejsduzybalon_painted.webp',
-    '/textures/about/GSAPduzybalon.webp',
-    '/textures/about/GSAPduzybalon_painted.webp',
-    // Skill balloons - medium
     '/textures/about/JSSREDNIBALON.webp',
     '/textures/about/JSSREDNIBALON_painted.webp',
     '/textures/about/csssrednibalon.webp',
     '/textures/about/csssrednibalon_painted.webp',
     '/textures/about/nextjssrednibalon.webp',
     '/textures/about/nextjssrednibalon_painted.webp',
-    // Skill balloons - small
     '/textures/about/htmlmalybalon.webp',
     '/textures/about/htmlmalybalon_painted.webp',
     '/textures/about/gitmalybalon.webp',
     '/textures/about/gitmalybalon_painted.webp',
-    '/textures/about/figmamalybalon.webp',
-    '/textures/about/figmamalybalon_painted.webp',
-    '/textures/about/firebasemalybalon.webp',
-    '/textures/about/firebasemalybalon_painted.webp',
     // Clouds
     '/textures/clouds/1131c3eb-dfae-423f-924b-ff39d8ccd6dc.webp',
     '/textures/clouds/254b8ec8-d6f7-4275-956f-7bab65b2ce2d.webp',
@@ -266,15 +245,15 @@ export const STUDIO_TEXTURES = [
     '/textures/studio/phone_back_painted.webp',
     '/textures/studio/phone_side.webp',
     '/textures/studio/phone_side_painted.webp',
-    // Custom content front textures
-    '/textures/studio/monitorfront_postnafbdoublewinner.webp',
-    '/textures/studio/monitorfront_postnafbdoublewinner_painted.webp',
-    '/textures/studio/phonefront_followmeontiktok.webp',
-    '/textures/studio/phonefront_followmeontiktok_painted.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec_painted.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego_painted.webp',
+    // Portfolio engineering-note monitor fronts
+    '/textures/studio/notes/paperflow-ai-workflow.webp',
+    '/textures/studio/notes/paperflow-ai-workflow-painted.webp',
+    '/textures/studio/notes/multi-role-edtech-architecture.webp',
+    '/textures/studio/notes/multi-role-edtech-architecture-painted.webp',
+    '/textures/studio/notes/mvp-delivery-method.webp',
+    '/textures/studio/notes/mvp-delivery-method-painted.webp',
+    '/textures/studio/notes/reliable-background-jobs.webp',
+    '/textures/studio/notes/reliable-background-jobs-painted.webp',
 ];
 
 // ============================================

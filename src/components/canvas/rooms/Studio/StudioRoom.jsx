@@ -7,7 +7,7 @@ import { useScene } from '../../../../context/SceneContext';
 import { useAchievements } from '../../../../context/AchievementsContext';
 import { TextureLoader } from 'three';
 import FloatingCodeParticles from './FloatingCodeParticles';
-import { PositionalAudio } from '@react-three/drei';
+import { PositionalAudio, Text } from '@react-three/drei';
 import { useAudio } from '../../../../context/AudioManager';
 import { useStudioContent } from '../../../../hooks/useSanityData';
 import '../../shaders/RevealMaterial';
@@ -586,6 +586,30 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
                         paintUniforms={paintUniforms}
                     />
                 ))}
+
+                {monitors.length === 0 && (
+                    <group position={[0, 1.5, 0]}>
+                        <Text
+                            font="/fonts/CabinSketch-Bold.ttf"
+                            fontSize={0.7}
+                            color="#171717"
+                            anchorX="center"
+                            anchorY="middle"
+                        >
+                            STUDIO ARCHIVE
+                        </Text>
+                        <Text
+                            position={[0, -0.8, 0]}
+                            font="/fonts/CabinSketch-Regular.ttf"
+                            fontSize={0.32}
+                            color="#555555"
+                            anchorX="center"
+                            anchorY="middle"
+                        >
+                            VERIFIED CONTENT TO BE ADDED
+                        </Text>
+                    </group>
+                )}
             </group>
 
             {/* Floating code symbols parallax background */}
@@ -864,4 +888,3 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
 });
 
 export default StudioRoom;
-
