@@ -6,21 +6,41 @@ export const buildPassengerSprite = (character, { local = false } = {}) => {
     const standing = character.anchor.posture === 'standing';
     const ageScale = character.age === 'child' ? 0.8 : 1;
     const size = (standing ? 3 : 2.35) * (BUILD_SCALE[character.build] ?? 1) * ageScale;
-    const xOffset = inward * (standing ? 0.04 : 0.08);
-    const yOffset = standing ? size / 2 : 0.66;
+    const rotationY = inward > 0 ? -0.32 : 0.32;
+    const rotationZ = character.pose === 'sleeping' ? 0.05 * inward : 0;
+    const scaleX = size * inward * character.spriteProfile.sourceFacing;
+    let position;
+
+    if (standing) {
+        const xOffset = inward * 0.04;
+        position = [
+            local ? xOffset : anchorX + xOffset,
+            (local ? 0 : anchorY) + (size / 2),
+            local ? 0 : anchorZ
+        ];
+    } else {
+        const [seatX, seatY] = character.spriteProfile.seatAnchor;
+        const localHipX = (seatX - 0.5) * scaleX;
+        const localHipY = (seatY - 0.5) * size;
+        const cosY = Math.cos(rotationY);
+        const sinY = Math.sin(rotationY);
+        const cosZ = Math.cos(rotationZ);
+        const sinZ = Math.sin(rotationZ);
+        const rotatedHipX = (cosY * cosZ * localHipX) - (cosY * sinZ * localHipY);
+        const rotatedHipY = (sinZ * localHipX) + (cosZ * localHipY);
+        const rotatedHipZ = (-sinY * cosZ * localHipX) + (sinY * sinZ * localHipY);
+        position = [
+            (local ? 0 : anchorX) - rotatedHipX,
+            (local ? 0 : anchorY) - rotatedHipY,
+            (local ? 0 : anchorZ) - rotatedHipZ
+        ];
+    }
+
     return {
         id: `${character.id}-paper-cutout`,
-        position: [
-            local ? xOffset : anchorX + xOffset,
-            (local ? 0 : anchorY) + yOffset,
-            local ? 0 : anchorZ
-        ],
-        rotation: [
-            0,
-            inward > 0 ? -0.32 : 0.32,
-            character.pose === 'sleeping' ? 0.05 * inward : 0
-        ],
-        scale: [size * inward, size, 1],
+        position,
+        rotation: [0, rotationY, rotationZ],
+        scale: [scaleX, size, 1],
         atlasRect: character.spriteAtlasRect
     };
 };

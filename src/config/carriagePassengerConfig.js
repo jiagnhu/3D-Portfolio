@@ -9,6 +9,36 @@ export const ZODIAC_FAMILIES = Object.freeze([
     'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'
 ]);
 
+const SEATED_SPRITE_ANCHORS = Object.freeze([
+    [[0.47, 0.26], [0.52, 0.26]],
+    [[0.52, 0.27], [0.51, 0.27]],
+    [[0.45, 0.2], [0.49, 0.2]],
+    [[0.48, 0.23], [0.5, 0.23]],
+    [[0.49, 0.27], [0.51, 0.23]],
+    [[0.54, 0.23], [0.53, 0.25]],
+    [[0.53, 0.34], [0.49, 0.33]],
+    [[0.52, 0.32], [0.43, 0.34]],
+    [[0.51, 0.31], [0.43, 0.31]],
+    [[0.55, 0.32], [0.41, 0.32]],
+    [[0.53, 0.29], [0.5, 0.28]],
+    [[0.5, 0.3], [0.41, 0.28]]
+].map((variants) => Object.freeze(
+    variants.map((anchor) => Object.freeze(anchor))
+)));
+
+const PASSENGER_SPRITE_PROFILES = Object.freeze(ZODIAC_FAMILIES.map((_, zodiacIndex) => {
+    const sourceFacing = zodiacIndex < 6 ? 1 : -1;
+    return Object.freeze([
+        Object.freeze({ sourceFacing, seatAnchor: SEATED_SPRITE_ANCHORS[zodiacIndex][0] }),
+        Object.freeze({ sourceFacing, seatAnchor: SEATED_SPRITE_ANCHORS[zodiacIndex][1] }),
+        Object.freeze({ sourceFacing, seatAnchor: null })
+    ]);
+}));
+
+export const getPassengerSpriteProfile = (zodiacIndex, variant) => (
+    PASSENGER_SPRITE_PROFILES[zodiacIndex][variant]
+);
+
 export const CARRIAGE_PASSENGER_DRAW_CALL_BUDGET = Object.freeze({ full: 6, low: 2 });
 
 const AGE_GROUPS = Object.freeze(['young-adult', 'adult', 'elder']);
@@ -173,7 +203,8 @@ export const getCarriagePassengerConfig = (carriageConfig, {
             animated: !lowDetail && index === passengerCount - 1,
             anchor: anchors[index],
             spriteVariant,
-            spriteAtlasRect: getPassengerSpriteAtlasRect(zodiacIndex, spriteVariant)
+            spriteAtlasRect: getPassengerSpriteAtlasRect(zodiacIndex, spriteVariant),
+            spriteProfile: getPassengerSpriteProfile(zodiacIndex, spriteVariant)
         });
     }
 

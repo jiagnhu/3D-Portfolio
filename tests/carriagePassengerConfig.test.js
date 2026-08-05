@@ -7,8 +7,10 @@ import {
     ZODIAC_FAMILIES,
     getCarriagePassengerConfig,
     getPassengerSpriteAtlasRect,
+    getPassengerSpriteProfile,
     passengerPlacementOverlaps
 } from '../src/config/carriagePassengerConfig.js';
+import { buildPassengerSprite } from '../src/components/canvas/train/passengerGeometry.js';
 import {
     getCarriageSeatAnchors,
     getCarriageSeatingBayPositions
@@ -69,6 +71,62 @@ test('assigns three deterministic paper-person variants to every zodiac family',
                 assert.equal(spriteVariant === 2, anchor.posture === 'standing');
             });
     }
+});
+
+test('calibrates every paper-person variant with its source facing and seated hip anchor', () => {
+    ZODIAC_FAMILIES.forEach((_, zodiacIndex) => {
+        [0, 1, 2].forEach((variant) => {
+            const spriteProfile = getPassengerSpriteProfile(zodiacIndex, variant);
+            assert.ok([-1, 1].includes(spriteProfile.sourceFacing));
+            if (variant === 2) {
+                assert.equal(spriteProfile.seatAnchor, null);
+            } else {
+                assert.equal(spriteProfile.seatAnchor.length, 2);
+                assert.ok(spriteProfile.seatAnchor[0] > 0 && spriteProfile.seatAnchor[0] < 1);
+                assert.ok(spriteProfile.seatAnchor[1] > 0 && spriteProfile.seatAnchor[1] < 0.5);
+            }
+        });
+    });
+});
+
+test('faces seated sprites into the aisle and maps each calibrated hip onto its seat anchor', () => {
+    const verify = (side) => {
+        const inward = side === 'left' ? 1 : -1;
+        const character = {
+            id: `calibrated-${side}`,
+            age: 'adult',
+            build: 'medium',
+            pose: 'reading',
+            spriteAtlasRect: [0, 0, 1 / 6, 1 / 6],
+            spriteProfile: {
+                sourceFacing: -1,
+                seatAnchor: [0.54, 0.32]
+            },
+            anchor: {
+                side,
+                posture: 'seated',
+                position: [side === 'left' ? -2.82 : 2.82, -1.12, 4.5]
+            }
+        };
+        const sprite = buildPassengerSprite(character);
+        const localHipX = (character.spriteProfile.seatAnchor[0] - 0.5) * sprite.scale[0];
+        const localHipY = (character.spriteProfile.seatAnchor[1] - 0.5) * sprite.scale[1];
+        const cosY = Math.cos(sprite.rotation[1]);
+        const sinY = Math.sin(sprite.rotation[1]);
+        const worldHip = [
+            sprite.position[0] + (localHipX * cosY),
+            sprite.position[1] + localHipY,
+            sprite.position[2] - (localHipX * sinY)
+        ];
+
+        assert.equal(Math.sign(sprite.scale[0]) * character.spriteProfile.sourceFacing, inward);
+        worldHip.forEach((value, index) => {
+            assert.ok(Math.abs(value - character.anchor.position[index]) < 1e-9);
+        });
+    };
+
+    verify('left');
+    verify('right');
 });
 
 test('keeps FULL and LOW density, animation, and draw calls within budget', () => {
