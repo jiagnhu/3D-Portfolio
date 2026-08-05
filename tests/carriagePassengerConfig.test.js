@@ -6,6 +6,7 @@ import {
     CARRIAGE_PASSENGER_DRAW_CALL_BUDGET,
     ZODIAC_FAMILIES,
     getCarriagePassengerConfig,
+    getPassengerSpriteAtlasRect,
     passengerPlacementOverlaps
 } from '../src/config/carriagePassengerConfig.js';
 import {
@@ -53,6 +54,21 @@ test('uses all zodiac signs as repeatable families, not fixed people', () => {
         && `${candidate.age}/${candidate.outfit}/${candidate.pose}` !== `${person.age}/${person.outfit}/${person.pose}`
     )));
     assert.ok(repeated);
+});
+
+test('assigns three deterministic paper-person variants to every zodiac family', () => {
+    const rects = ZODIAC_FAMILIES.flatMap((_, zodiacIndex) => (
+        [0, 1, 2].map((variant) => getPassengerSpriteAtlasRect(zodiacIndex, variant))
+    ));
+    assert.equal(new Set(rects.map((rect) => rect.join('/'))).size, 36);
+
+    for (let index = 0; index < 12; index += 1) {
+        build(carriage(index % 4 === 0 ? 'gallery' : null, 'left', index)).characters
+            .forEach(({ anchor, spriteVariant, spriteAtlasRect }) => {
+                assert.equal(spriteAtlasRect.length, 4);
+                assert.equal(spriteVariant === 2, anchor.posture === 'standing');
+            });
+    }
 });
 
 test('keeps FULL and LOW density, animation, and draw calls within budget', () => {

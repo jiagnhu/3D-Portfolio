@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { TRAIN_LINE_COLORS } from './trainLineStyle.js';
 import {
     CARRIAGE_ARTWORK_ATLAS_PATH,
-    ZODIAC_HEAD_ATLAS_PATH
+    ZODIAC_PASSENGER_ATLAS_PATH
 } from '../../../config/carriageArtworkCatalog.js';
 import { createCarriageAtlasMaterial } from './carriageAtlasMaterial.js';
 
@@ -19,7 +19,7 @@ const loadManagedTexture = (url) => {
 export const createCarriageFurnishingResources = () => {
     const textures = {
         artworkAtlas: loadManagedTexture(CARRIAGE_ARTWORK_ATLAS_PATH),
-        zodiacHeads: loadManagedTexture(ZODIAC_HEAD_ATLAS_PATH)
+        zodiacPassengers: loadManagedTexture(ZODIAC_PASSENGER_ATLAS_PATH)
     };
     return {
         geometries: {
@@ -34,7 +34,7 @@ export const createCarriageFurnishingResources = () => {
             paperDark: new THREE.MeshBasicMaterial({ color: TRAIN_LINE_COLORS.paperDark }),
             outline: new THREE.MeshBasicMaterial({ color: TRAIN_LINE_COLORS.ink, wireframe: true }),
             artworkAtlas: createCarriageAtlasMaterial(textures.artworkAtlas),
-            zodiacHeads: createCarriageAtlasMaterial(textures.zodiacHeads)
+            zodiacPassengers: createCarriageAtlasMaterial(textures.zodiacPassengers)
         }
     };
 };

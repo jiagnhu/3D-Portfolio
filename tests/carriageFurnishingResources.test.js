@@ -36,10 +36,14 @@ test('creates shared atlas textures, plane geometry, and shader materials', () =
     const resources = createCarriageFurnishingResources();
     assert.equal(resources.geometries.plane instanceof THREE.PlaneGeometry, true);
     assert.equal(resources.textures.artworkAtlas instanceof THREE.Texture, true);
-    assert.equal(resources.textures.zodiacHeads instanceof THREE.Texture, true);
+    assert.equal(resources.textures.zodiacPassengers instanceof THREE.Texture, true);
     assert.equal(resources.materials.artworkAtlas instanceof THREE.ShaderMaterial, true);
-    assert.equal(resources.materials.zodiacHeads instanceof THREE.ShaderMaterial, true);
+    assert.equal(resources.materials.zodiacPassengers instanceof THREE.ShaderMaterial, true);
     assert.equal(resources.materials.artworkAtlas.uniforms.atlas.value, resources.textures.artworkAtlas);
+    assert.equal(
+        resources.materials.zodiacPassengers.uniforms.atlas.value,
+        resources.textures.zodiacPassengers
+    );
     disposeCarriageFurnishingResources(resources);
 });
 

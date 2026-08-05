@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
-import FurnishingInstanceBatch from './FurnishingInstanceBatch.jsx';
 import AtlasInstanceBatch from './AtlasInstanceBatch.jsx';
-import { buildPassengerBodyParts, buildPassengerHead } from './passengerGeometry.js';
+import { buildPassengerSprite } from './passengerGeometry.js';
 
 const CarriagePassengerLayer = ({
     passengerConfig,
@@ -9,25 +8,16 @@ const CarriagePassengerLayer = ({
     lowDetail,
     animatedPassengerRef
 }) => {
-    const staticBodies = useMemo(() => passengerConfig.staticCharacters.flatMap((character) => (
-        buildPassengerBodyParts(character)
-    )), [passengerConfig.staticCharacters]);
-    const staticHeads = useMemo(() => passengerConfig.staticCharacters.map((character) => (
-        buildPassengerHead(character)
+    const staticSprites = useMemo(() => passengerConfig.staticCharacters.map((character) => (
+        buildPassengerSprite(character)
     )), [passengerConfig.staticCharacters]);
 
     return (
         <group name="carriage-zodiac-passengers">
-            <FurnishingInstanceBatch
-                items={staticBodies}
-                geometry={resources.geometries.box}
-                material={lowDetail ? resources.materials.outline : resources.materials.paper}
-                outlineMaterial={lowDetail ? undefined : resources.materials.outline}
-            />
             <AtlasInstanceBatch
-                items={staticHeads}
+                items={staticSprites}
                 geometry={resources.geometries.plane}
-                material={resources.materials.zodiacHeads}
+                material={resources.materials.zodiacPassengers}
             />
             {!lowDetail && passengerConfig.animatedCharacters.map((character) => (
                 <group
@@ -35,16 +25,10 @@ const CarriagePassengerLayer = ({
                     ref={animatedPassengerRef}
                     position={character.anchor.position}
                 >
-                    <FurnishingInstanceBatch
-                        items={buildPassengerBodyParts(character, { local: true })}
-                        geometry={resources.geometries.box}
-                        material={resources.materials.paper}
-                        outlineMaterial={resources.materials.outline}
-                    />
                     <AtlasInstanceBatch
-                        items={[buildPassengerHead(character, { local: true })]}
+                        items={[buildPassengerSprite(character, { local: true })]}
                         geometry={resources.geometries.plane}
-                        material={resources.materials.zodiacHeads}
+                        material={resources.materials.zodiacPassengers}
                     />
                 </group>
             ))}

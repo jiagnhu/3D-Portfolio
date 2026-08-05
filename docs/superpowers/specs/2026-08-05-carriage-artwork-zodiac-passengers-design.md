@@ -4,6 +4,8 @@
 **Date:** 2026-08-05  
 **Scope:** Clickable carriage artwork and populated zodiac-character passenger scenes
 
+**Approved implementation amendment:** After reviewing the first in-carriage 3D prototype, the user approved flat illustrated paper-cutout passengers. This supersedes only the passenger rendering choice below; density, deterministic placement, zodiac variety, restrained animation, interaction, clearance, LOW behaviour, and budgets remain unchanged.
+
 ## 1. Objective
 
 Make the continuous train feel inhabited and culturally layered while keeping the current monochrome carriage language readable. Each carriage gains clickable wall artwork and eight to twelve comic passengers whose heads are based on the Chinese zodiac.
@@ -26,7 +28,7 @@ Three rendering approaches were considered:
 2. fully low-poly modular characters, with strong volume but higher part counts and less expressive faces;
 3. modular three-dimensional bodies with illustrated zodiac heads, preserving depth while keeping a clear comic identity.
 
-The selected approach is **modular three-dimensional bodies with rounded, friendly illustrated zodiac heads**.
+The final selected approach is **flat illustrated paper-cutout passengers**, using complete comic figures on shared transparent atlas planes. The figures retain readable depth through carriage placement, perspective, side-dependent rotation, and the existing train motion rather than through primitive body volume.
 
 Theme association was considered at weak, medium, and strong levels. The selected **medium association** keeps approximately 70% of passengers as ordinary travellers and lets approximately 30% echo the current carriage through clothing, props, or activity.
 
@@ -135,9 +137,9 @@ The zodiac defines twelve reusable character families, not twelve named individu
 - clothing family and accessories;
 - posture, action, personality, and carried object.
 
-Heads use twelve shallow-extruded silhouette families with rounded, friendly proportions. Face and marking variation comes from a shared illustrated atlas. Slight extrusion keeps the profile readable without turning the heads into fully modelled animal sculptures.
+Each zodiac uses three complete illustrated character variants in a shared transparent atlas: two seated age/clothing/action variants and one standing travel variant. The carriage atlas is monochrome; character identity comes from proportions, silhouette, expression, garment lines, pose, and props rather than additional colors or materials.
 
-Bodies are assembled from shared low-poly torso, limb, shoe, and clothing primitives. Existing monochrome fill and outline materials remain authoritative. Character identity comes from proportions, silhouette, expression, garment lines, pose, and props rather than additional colors or unique materials.
+Each passenger renders as one flat, double-sided paper-cutout plane. Side-dependent mirroring and a restrained inward rotation keep figures readable from the aisle without adding billboards, a second controller, or per-character frame work.
 
 ### 6.2 Passenger density and distribution
 
@@ -214,11 +216,11 @@ Owns the seeded character generator, archetype pools, theme weights, scene pairi
 
 ### `CarriagePassengerLayer`
 
-Renders static merged batches, the small animated subset, heads, bodies, clothing details, and props. All passenger descendants use a disabled raycast.
+Renders one static paper-cutout atlas batch plus the small animated subset. Clothing, actions, props, and zodiac heads are complete illustrations inside the shared atlas. All passenger descendants use a disabled raycast.
 
 ### Shared resources and motion
 
-Body geometry, zodiac-head geometry, image atlases, materials, and reusable props are created at the corridor-manager lifecycle level and disposed with the existing furnishing resources.
+Passenger image atlases, plane geometry, materials, and reusable props are created at the corridor-manager lifecycle level and disposed with the existing furnishing resources.
 
 The current furnishing strap animation and the two optional passenger roots share one carriage-level frame callback. The callback updates preallocated refs and scalar values only. No passenger owns a separate `useFrame`, and the callback creates no vectors, matrices, arrays, or objects per frame.
 
@@ -228,7 +230,7 @@ The final data flow is:
 
 ## 9. Rendering and Asset Budgets
 
-Static passenger bodies are batched by shared geometry/material family. Static zodiac heads use one atlas-backed batch. Each animated character is a premerged two-part group so its body and illustrated head can move without splitting every limb into a draw call.
+Static paper-cutout passengers use one atlas-backed batch. The optional animated passenger uses one additional atlas-backed batch so the complete illustrated figure moves as a single low-cost root.
 
 Wall frames are instanced. Monochrome thumbnails share an atlas-backed material; full-color originals exist only in the DOM viewer and do not consume WebGL draw calls.
 

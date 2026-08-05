@@ -47,8 +47,8 @@ const shuffled = (items, random) => {
     return result;
 };
 
-const headAtlasRect = (zodiacIndex, expressionIndex) => {
-    const index = (zodiacIndex * 3) + expressionIndex;
+export const getPassengerSpriteAtlasRect = (zodiacIndex, variant) => {
+    const index = (zodiacIndex * 3) + variant;
     return Object.freeze([
         (index % 6) / 6,
         1 - ((Math.floor(index / 6) + 1) / 6),
@@ -152,6 +152,9 @@ export const getCarriagePassengerConfig = (carriageConfig, {
         const zodiacIndex = ZODIAC_FAMILIES.indexOf(zodiacOrder[index % zodiacOrder.length]);
         const themeLinked = index < themeCount;
         const themeOutfits = THEME_OUTFITS[roomId] ?? GENERIC_OUTFITS;
+        const spriteVariant = anchors[index].posture === 'standing'
+            ? 2
+            : (index + segmentIndex) % 2;
         characters.push({
             id: `passenger-${segmentIndex}-${index}`,
             zodiac: ZODIAC_FAMILIES[zodiacIndex],
@@ -169,7 +172,8 @@ export const getCarriagePassengerConfig = (carriageConfig, {
             themeLinked,
             animated: !lowDetail && index === passengerCount - 1,
             anchor: anchors[index],
-            headAtlasRect: headAtlasRect(zodiacIndex, (index + segmentIndex) % 3)
+            spriteVariant,
+            spriteAtlasRect: getPassengerSpriteAtlasRect(zodiacIndex, spriteVariant)
         });
     }
 

@@ -7,17 +7,16 @@ const passengerSource = await read('src/components/canvas/train/CarriagePassenge
 const geometrySource = await read('src/components/canvas/train/passengerGeometry.js');
 const fixtureSource = await read('src/components/canvas/train/SharedCarriageFixtures.jsx');
 const layerSource = await read('src/components/canvas/train/CarriageFurnishingLayer.jsx');
+const resourcesSource = await read('src/components/canvas/train/carriageFurnishingResources.js');
 
-test('renders static bodies and heads through non-raycast batches', () => {
-    assert.match(passengerSource, /FurnishingInstanceBatch/);
+test('renders each paper passenger as one atlas-backed non-raycast cutout', () => {
     assert.match(passengerSource, /AtlasInstanceBatch/);
     assert.match(passengerSource, /staticCharacters/);
     assert.doesNotMatch(passengerSource, /onClick|onPointerOver|onPointerEnter/);
-    assert.match(geometrySource, /buildPassengerBodyParts/);
-    assert.match(geometrySource, /buildPassengerHead/);
-    assert.match(geometrySource, /head-backing/);
-    assert.match(geometrySource, /character\.presentation/);
-    assert.match(geometrySource, /bottle|ticket/);
+    assert.match(geometrySource, /buildPassengerSprite/);
+    assert.equal((passengerSource.match(/<AtlasInstanceBatch/g) ?? []).length, 2);
+    assert.doesNotMatch(passengerSource, /FurnishingInstanceBatch/);
+    assert.doesNotMatch(geometrySource, /buildPassengerBodyParts|buildPassengerHead|head-backing/);
 });
 
 test('keeps one optional animated root and none in LOW', () => {
@@ -25,6 +24,13 @@ test('keeps one optional animated root and none in LOW', () => {
     assert.match(passengerSource, /animatedPassengerRef/);
     assert.match(passengerSource, /lowDetail/);
     assert.doesNotMatch(passengerSource, /useFrame\(/);
+});
+
+test('shares one transparent full-character atlas instead of 3D passenger geometry', () => {
+    assert.match(resourcesSource, /zodiacPassengers:\s*loadManagedTexture\(ZODIAC_PASSENGER_ATLAS_PATH\)/);
+    assert.match(resourcesSource, /zodiacPassengers:\s*createCarriageAtlasMaterial\(textures\.zodiacPassengers\)/);
+    assert.match(passengerSource, /material=\{resources\.materials\.zodiacPassengers\}/);
+    assert.doesNotMatch(resourcesSource, /passengerBody|CapsuleGeometry/);
 });
 
 test('owns exactly one furnishing frame callback above straps and passengers', () => {
