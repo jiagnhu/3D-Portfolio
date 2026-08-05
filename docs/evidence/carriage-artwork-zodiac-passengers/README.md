@@ -18,22 +18,28 @@ Verified against the approved design and the approved paper-cutout passenger ame
 - `mobile-gallery-artwork-viewer.png` — 390 × 844 contained artwork viewer.
 - `low-gallery-passengers.png` — detected-LOW static five-passenger fallback.
 - `low-gallery-artwork.png` — detected-LOW two-artwork fallback with the Gallery poster retained.
+- `desktop-passenger-seating-default.png` — current default-monochrome passengers seated directly on the existing facing train benches.
+- `desktop-passenger-hover-transition.png` — partial color reveal 180 ms after hovering one passenger.
+- `desktop-passenger-hover-color.png` — the same passenger at full original color while the remaining carriage stays monochrome.
+- `desktop-passenger-hover-reset.png` — monochrome state restored after the pointer leaves.
+- `mobile-passenger-facing-seats.png` — 390 × 844 facing-seat composition after entering Gallery.
 
-All captures are valid PNG files. The updated paper-cutout desktop capture is 1440 × 900; earlier desktop and LOW captures are 1280 × 720; mobile captures are 390 × 844.
+All captures are valid PNG files. The new desktop seating and hover captures are 1440 × 900; earlier desktop and LOW captures are 1280 × 720; mobile captures are 390 × 844.
 
 ## Automated Acceptance Results
 
-- Focused paper-passenger tests: PASS — 22 tests, 0 failures.
-- Complete test suite: PASS — 222 tests, 0 failures.
+- Focused passenger follow-up tests: PASS — 13 tests, 0 failures.
+- Complete test suite: PASS — 223 tests, 0 failures.
 - Focused ESLint: PASS — exit 0.
+- Complete repository ESLint: NOT CLEAN — 245 pre-existing errors/warnings in unrelated legacy files; none are in the focused changed-file lint set.
 - Production build: PASS — Vite production build completed; only the existing large-chunk advisory was emitted.
 - Diff whitespace check: PASS — `git diff --check` produced no output.
 - Deterministic remount behavior: PASS.
 - FULL and LOW passenger density, animation limits, and draw-call budgets: PASS.
 - Medium destination-theme association: PASS.
 - FULL and LOW artwork density and exactly one matching destination poster: PASS.
-- Passenger raycasts disabled and artwork-only pointer ownership: PASS.
-- Paper-cutout resource contract: PASS — 12 zodiac families × 3 variants in one 1536 × 1536 transparent monochrome atlas.
+- Passenger interaction ownership: PASS — hover-only per-instance raycasts, no passenger click action, and artwork-only click ownership.
+- Paper-cutout resource contract: PASS — 12 zodiac families × 3 variants in one 1536 × 1536 transparent original-color atlas, displayed through a monochrome-first shader.
 - Paper-cutout batching: PASS — one static atlas batch, one optional animated atlas batch, and no passenger body primitives.
 - Seat, aisle, standing-anchor, door, display, and furnishing clearance constraints: PASS.
 - Image-only dialog, focus restoration implementation, screen-reader artwork registry, three close paths, and train-input gate: PASS.
@@ -42,6 +48,9 @@ All captures are valid PNG files. The updated paper-cutout desktop capture is 14
 
 - FULL Gallery paper-cutout density and visible zodiac, age, clothing, and pose variation: PASS.
 - Paper-cutout carriage treatment: PASS — transparent silhouettes, monochrome rendering, readable near/far depth, and an unobstructed central aisle.
+- Existing-seat integration: PASS — passenger art contains no chair, armrest, backrest, or cushion; seated figures rest directly on the train benches.
+- Facing-seat orientation: PASS — left and right rows mirror the common source profile and face inward toward each other.
+- Passenger color hover: PASS — the target passenger transitions from monochrome through partial color to original color, then fades back after pointer exit; passengers have no click action.
 - Current paper-cutout visual recapture: PASS for Gallery desktop and mobile.
 - Current Studio, About, and Contact paper-cutout recaptures: NOT COMPLETED — they share the verified rendering layer and their deterministic configurations pass automated checks, but the retained destination screenshots predate the paper-cutout amendment.
 - Monochrome in-carriage thumbnails and original-color/ink-and-paper enlargement: PASS.
@@ -52,7 +61,7 @@ All captures are valid PNG files. The updated paper-cutout desktop capture is 14
 - Viewer closes back onto the same visible route position: PASS.
 - LOW device acceptance: PASS — Android user agent plus four-core emulation made the existing detector report `LOW`; five passengers and two artworks were visible, with no query-string quality override.
 - Runtime artwork requests remain local: PASS — CDP recorded the artwork atlas at `http://127.0.0.1:4173/textures/train/artwork/carriage-artwork-atlas.webp` and no artwork request to a remote host; viewer originals use the verified local `/textures/train/artwork/original/` paths.
-- Browser console warnings and errors: 0.
+- Application browser errors: 0. Six recorded warnings came from an unrelated installed Chrome extension content script rather than `localhost`.
 - Mobile layout and touch close: PASS — the 390 × 844 viewer contains the full image without cropping and closes through its visible close control.
 - Mobile paper-cutout composition: PASS — the 390 × 844 view retains the LOW passenger silhouettes without blocking the route view.
 - Mobile in-carriage tap-to-open: NOT COMPLETED — the narrow Gallery view did not expose a wall image at a reliable tap coordinate in this browser session; the viewer was opened at desktop width before switching to 390 × 844.

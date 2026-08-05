@@ -8,10 +8,13 @@ const geometrySource = await read('src/components/canvas/train/passengerGeometry
 const fixtureSource = await read('src/components/canvas/train/SharedCarriageFixtures.jsx');
 const layerSource = await read('src/components/canvas/train/CarriageFurnishingLayer.jsx');
 const resourcesSource = await read('src/components/canvas/train/carriageFurnishingResources.js');
+const atlasBatchSource = await read('src/components/canvas/train/AtlasInstanceBatch.jsx');
+const atlasMaterialSource = await read('src/components/canvas/train/carriageAtlasMaterial.js');
 
-test('renders each paper passenger as one atlas-backed non-raycast cutout', () => {
+test('renders each paper passenger as one atlas-backed hover-only cutout', () => {
     assert.match(passengerSource, /AtlasInstanceBatch/);
     assert.match(passengerSource, /staticCharacters/);
+    assert.match(passengerSource, /colorOnHover/);
     assert.doesNotMatch(passengerSource, /onClick|onPointerOver|onPointerEnter/);
     assert.match(geometrySource, /buildPassengerSprite/);
     assert.equal((passengerSource.match(/<AtlasInstanceBatch/g) ?? []).length, 2);
@@ -28,9 +31,19 @@ test('keeps one optional animated root and none in LOW', () => {
 
 test('shares one transparent full-character atlas instead of 3D passenger geometry', () => {
     assert.match(resourcesSource, /zodiacPassengers:\s*loadManagedTexture\(ZODIAC_PASSENGER_ATLAS_PATH\)/);
-    assert.match(resourcesSource, /zodiacPassengers:\s*createCarriageAtlasMaterial\(textures\.zodiacPassengers\)/);
+    assert.match(resourcesSource, /zodiacPassengers:\s*createPassengerAtlasMaterial\(textures\.zodiacPassengers\)/);
     assert.match(passengerSource, /material=\{resources\.materials\.zodiacPassengers\}/);
     assert.doesNotMatch(resourcesSource, /passengerBody|CapsuleGeometry/);
+});
+
+test('fades one hovered passenger from grayscale to atlas color without click behavior', () => {
+    assert.match(atlasBatchSource, /instanceColorMix/);
+    assert.match(atlasBatchSource, /requestAnimationFrame/);
+    assert.match(atlasBatchSource, /onPointerOver/);
+    assert.match(atlasBatchSource, /onPointerOut/);
+    assert.match(atlasMaterialSource, /createPassengerAtlasMaterial/);
+    assert.match(atlasMaterialSource, /mix\(grayscale, sampled\.rgb, vColorMix\)/);
+    assert.doesNotMatch(passengerSource, /onSelect/);
 });
 
 test('owns exactly one furnishing frame callback above straps and passengers', () => {

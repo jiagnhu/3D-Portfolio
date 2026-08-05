@@ -18,6 +18,7 @@ const CarriagePassengerLayer = ({
                 items={staticSprites}
                 geometry={resources.geometries.plane}
                 material={resources.materials.zodiacPassengers}
+                colorOnHover
             />
             {!lowDetail && passengerConfig.animatedCharacters.map((character) => (
                 <group
@@ -29,6 +30,7 @@ const CarriagePassengerLayer = ({
                         items={[buildPassengerSprite(character, { local: true })]}
                         geometry={resources.geometries.plane}
                         material={resources.materials.zodiacPassengers}
+                        colorOnHover
                     />
                 </group>
             ))}

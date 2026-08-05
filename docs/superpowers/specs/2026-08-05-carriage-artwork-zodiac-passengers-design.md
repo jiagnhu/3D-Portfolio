@@ -6,6 +6,8 @@
 
 **Approved implementation amendment:** After reviewing the first in-carriage 3D prototype, the user approved flat illustrated paper-cutout passengers. This supersedes only the passenger rendering choice below; density, deterministic placement, zodiac variety, restrained animation, interaction, clearance, LOW behaviour, and budgets remain unchanged.
 
+**Approved passenger-art amendment:** Passenger illustrations contain no chairs or other furniture and sit directly on the existing facing train benches. Every source character uses one three-quarter side direction; side-dependent mirroring makes the two seat rows face inward. The shared source atlas retains restrained original color, while the carriage shader renders passengers in monochrome and slowly reveals only the hovered passenger's color. This is a cosmetic hover response with no click action or route state.
+
 ## 1. Objective
 
 Make the continuous train feel inhabited and culturally layered while keeping the current monochrome carriage language readable. Each carriage gains clickable wall artwork and eight to twelve comic passengers whose heads are based on the Chinese zodiac.
@@ -137,9 +139,9 @@ The zodiac defines twelve reusable character families, not twelve named individu
 - clothing family and accessories;
 - posture, action, personality, and carried object.
 
-Each zodiac uses three complete illustrated character variants in a shared transparent atlas: two seated age/clothing/action variants and one standing travel variant. The carriage atlas is monochrome; character identity comes from proportions, silhouette, expression, garment lines, pose, and props rather than additional colors or materials.
+Each zodiac uses three complete illustrated character variants in a shared transparent atlas: two seated age/clothing/action variants and one standing travel variant. Seated illustrations contain no baked-in chair, armrest, backrest, or cushion. The atlas stores restrained original color, but the carriage material displays it in monochrome until that individual passenger is hovered.
 
-Each passenger renders as one flat, double-sided paper-cutout plane. Side-dependent mirroring and a restrained inward rotation keep figures readable from the aisle without adding billboards, a second controller, or per-character frame work.
+Each passenger renders as one flat, double-sided paper-cutout plane. All source figures face the same three-quarter side direction; side-dependent mirroring and a restrained inward rotation make opposing bench rows face each other while remaining readable from the aisle. This adds no billboards, second controller, or permanent per-character frame work.
 
 ### 6.2 Passenger density and distribution
 
@@ -164,7 +166,7 @@ The first release supports static comic tableaux based on:
 
 Most passengers remain static. At most two FULL-mode passengers per carriage receive low-amplitude breathing, leg swinging, or train-sway motion. LOW mode disables passenger animation.
 
-Characters do not speak, react to the user, change seats, or create new interaction targets.
+Characters do not speak, accept clicks, change seats, or create route actions. Their only pointer response is the gradual monochrome-to-color reveal for the hovered cutout.
 
 ### 6.4 Medium theme association
 
@@ -204,7 +206,7 @@ Receives the current carriage config, artwork resources, `lowDetail`, and the ex
 
 ### `WallArtworkFrame`
 
-Renders one validated frame and its image. It owns hover/click presentation and is the only new WebGL component with an enabled raycast and pointer handlers.
+Renders one validated frame and its image. It owns artwork hover/click presentation and remains the only new clickable WebGL component.
 
 ### `CarriageArtworkViewer`
 
@@ -216,7 +218,7 @@ Owns the seeded character generator, archetype pools, theme weights, scene pairi
 
 ### `CarriagePassengerLayer`
 
-Renders one static paper-cutout atlas batch plus the small animated subset. Clothing, actions, props, and zodiac heads are complete illustrations inside the shared atlas. All passenger descendants use a disabled raycast.
+Renders one static paper-cutout atlas batch plus the small animated subset. Clothing, actions, props, and zodiac heads are complete illustrations inside the shared atlas. Passenger batches enable raycasts only for per-instance hover color targets; they expose no click handler and do not stop route or door events.
 
 ### Shared resources and motion
 
@@ -279,8 +281,8 @@ Automated tests must verify:
 - repeated zodiac families can produce distinct age, clothing, expression, and pose combinations;
 - exact adjacent character duplicates are rejected;
 - known destinations use the exact FULL/LOW theme-linked count formulas while unknown destinations remain generic;
-- passenger descendants have disabled raycasts and no pointer handlers;
-- artwork frames are the only new enabled raycasts;
+- passenger descendants expose hover-only raycasts, per-instance color mixing, and no click handlers;
+- artwork frames remain the only new clickable raycasts;
 - opening a frame sends only the selected image to the `carriage-artwork` overlay layout;
 - close button, backdrop, `Escape`, focus restoration, original-image fallback, and train-input restoration work;
 - static resources are shared and disposed at the corridor-manager lifecycle;
@@ -303,7 +305,7 @@ Browser acceptance covers Gallery, Studio, About, and Contact on desktop and mob
 
 ## 13. Non-Goals
 
-The first release does not include passenger dialogue, user reactions, seat changes, procedural walking, facial lip sync, character selection, artwork captions, image galleries within the viewer, artwork links, new achievements, new audio, or new room content.
+The first release does not include passenger dialogue, click reactions, seat changes, procedural walking, facial lip sync, character selection, artwork captions, image galleries within the viewer, artwork links, new achievements, new audio, or new room content.
 
 It also does not change the train route, scroll feel, camera path, side-door behavior, connection-door behavior, room logic, floor, windows, exterior environment, or existing furnishing theme bays.
 
@@ -312,7 +314,7 @@ It also does not change the train route, scroll feel, camera path, side-door beh
 1. Add artwork metadata, local asset processing, deterministic selection, and rights/placement tests.
 2. Add passenger archetypes, seeded generation, seat anchors, clearance rules, and FULL/LOW budget tests.
 3. Build shared artwork and passenger resources with lifecycle tests.
-4. Render non-interactive batched passenger scenes and integrate the shared motion callback.
+4. Render batched passenger scenes with hover-only color reveal and integrate the shared motion callback.
 5. Render interactive wall frames and connect the dedicated artwork overlay layout.
 6. Add the image-only viewer, focus/input locking, and failure fallback tests.
 7. Integrate both layers into the existing carriage furnishing composition.

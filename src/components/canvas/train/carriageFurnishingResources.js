@@ -4,7 +4,10 @@ import {
     CARRIAGE_ARTWORK_ATLAS_PATH,
     ZODIAC_PASSENGER_ATLAS_PATH
 } from '../../../config/carriageArtworkCatalog.js';
-import { createCarriageAtlasMaterial } from './carriageAtlasMaterial.js';
+import {
+    createCarriageAtlasMaterial,
+    createPassengerAtlasMaterial
+} from './carriageAtlasMaterial.js';
 
 const loadManagedTexture = (url) => {
     const texture = typeof Image === 'undefined'
@@ -34,7 +37,7 @@ export const createCarriageFurnishingResources = () => {
             paperDark: new THREE.MeshBasicMaterial({ color: TRAIN_LINE_COLORS.paperDark }),
             outline: new THREE.MeshBasicMaterial({ color: TRAIN_LINE_COLORS.ink, wireframe: true }),
             artworkAtlas: createCarriageAtlasMaterial(textures.artworkAtlas),
-            zodiacPassengers: createCarriageAtlasMaterial(textures.zodiacPassengers)
+            zodiacPassengers: createPassengerAtlasMaterial(textures.zodiacPassengers)
         }
     };
 };
