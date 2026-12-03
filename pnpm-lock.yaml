@@ -21,7 +21,7 @@ importers:
         specifier: ^3.0.4
         version: 3.0.4(@react-three/fiber@9.7.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(three@0.182.0))(@types/three@0.182.0)(react@19.2.8)(three@0.182.0)
       '@sanity/client':
-        specifier: ^7.23.2
+        specifier: ^7.26.0
         version: 7.26.0
       '@sanity/image-url':
         specifier: ^2.1.1
@@ -1429,8 +1429,8 @@ packages:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
 
-  get-it@8.8.2:
-    resolution: {integrity: sha512-TwmJRNodzreuB0fG5OIe1yD6iXrD6J3X7mLveVZqU8Iofl0IiryiqZ4DJAP/pUBZiODlYmJOHmhTpZCuGyOomw==}
+  get-it@8.8.3:
+    resolution: {integrity: sha512-IfkbWqOGO2kd2Ccgiz/NIzk3bcwjtVqBm3RNa3j/veHg2q7c1DgS3EXrCrvIWH0jbNTbhkdblnxBP7Dm8CiH+A==}
     engines: {node: '>=14.0.0'}
 
   gifwrap@0.10.1:
@@ -1621,8 +1621,8 @@ packages:
       postprocessing: '>=6.30.0'
       three: '>=0.137'
 
-  nanoid@3.3.16:
-    resolution: {integrity: sha512-bzlKTyNJ7+LdGIIwy8ijFpIqEQIvafahV7eYykJ8Cvh42EdJeODoJ6gUJXpQJvej1BddH8OqTXZNE/KfbWAu8Q==}
+  nanoid@3.3.17:
+    resolution: {integrity: sha512-xQLf0A3HOMlgHq0n247/LRuAOYmB7dXJ/DvAxGvsSBij45XtBSmQycu+F8ODbHwns/XyFZagyL1+J0Offw1E0g==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
@@ -3027,8 +3027,8 @@ snapshots:
   '@sanity/client@7.26.0':
     dependencies:
       '@sanity/eventsource': 5.0.4
-      get-it: 8.8.2
-      nanoid: 3.3.16
+      get-it: 8.8.3
+      nanoid: 3.3.17
       rxjs: 7.8.2
 
   '@sanity/eventsource@5.0.4':
@@ -3451,7 +3451,7 @@ snapshots:
 
   gensync@1.0.0-beta.2: {}
 
-  get-it@8.8.2:
+  get-it@8.8.3:
     dependencies:
       decompress-response: 7.0.0
       is-retry-allowed: 2.2.0
@@ -3641,7 +3641,7 @@ snapshots:
       postprocessing: 6.39.4(three@0.182.0)
       three: 0.182.0
 
-  nanoid@3.3.16: {}
+  nanoid@3.3.17: {}
 
   natural-compare@1.4.0: {}
 
@@ -3704,7 +3704,7 @@ snapshots:
 
   postcss@8.5.25:
     dependencies:
-      nanoid: 3.3.16
+      nanoid: 3.3.17
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
